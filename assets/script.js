@@ -6,6 +6,8 @@
   const hero = document.querySelector('#hero-scroll-content');
   const fadeSections = Array.from(document.querySelectorAll('.scroll-fade'));
   const loopVideos = Array.from(document.querySelectorAll('.loop-video'));
+  const mobileCase = matchMedia('(max-width:760px)').matches &&
+    document.body.matches('.page-chuh, .page-novabev');
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (v) => { const t = clamp(v); return t*t*(3-2*t); };
 
@@ -109,31 +111,136 @@
   // available for pause, volume, time scrubbing, replay and fullscreen.
   const mainVideo = document.querySelector('#chuh-main-video');
   const playButton = document.querySelector('.main-film-play');
+  if (mainVideo) mainVideo.preload = mobileCase ? 'none' : 'metadata';
   if (mainVideo && playButton) {
     const hideLaunch = () => {playButton.hidden=true;};
     mainVideo.addEventListener('play', hideLaunch);
     mainVideo.addEventListener('playing', hideLaunch);
     mainVideo.addEventListener('ended',()=>{playButton.hidden=false;});
     playButton.addEventListener('click',async()=>{
-      try { await mainVideo.play(); hideLaunch(); }
+      try {
+        if (mainVideo.readyState === 0) mainVideo.load();
+        await mainVideo.play();
+        hideLaunch();
+      }
       catch(e) { hideLaunch(); mainVideo.controls = true; console.warn('Use the video controls to play.',e); }
     });
   }
 
-  // Short gallery films: no sound, start when near the viewport, pause when far away.
+  // Short gallery films. Desktop playback is unchanged. On mobile case pages,
+  // only the most visible loop plays; one following loop may load metadata ahead.
   if ('IntersectionObserver' in window) {
-    const videos = new IntersectionObserver(entries=>{
-      for (const e of entries) {
-        const video=e.target;
-        if (e.isIntersecting) {
-          if (video.dataset.src && !video.src) {video.src=video.dataset.src; video.load();}
-          const playing=video.play();if (playing?.catch)playing.catch(()=>{});
-        } else video.pause();
-      }
-    }, {rootMargin:'180px 0px 180px 0px',threshold:0});
-    loopVideos.forEach(v=>videos.observe(v));
+    if (mobileCase) {
+      let activeMobileVideo = null;
+      let mobileVideoFrame = 0;
+      const prepareMobileVideo = (video, preload = 'auto') => {
+        if (!video || video.dataset.mobileLoaded === 'true' || !video.dataset.src) return;
+        video.preload = preload;
+        video.src = video.dataset.src;
+        video.dataset.mobileLoaded = 'true';
+        video.load();
+      };
+      const syncMobileVideos = () => {
+        mobileVideoFrame = 0;
+        if (document.hidden) {
+          loopVideos.forEach(video => video.pause());
+          activeMobileVideo = null;
+          return;
+        }
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const visible = loopVideos.map(video => {
+          const rect = video.getBoundingClientRect();
+          const visibleHeight = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+          const ratio = visibleHeight / Math.max(1, rect.height);
+          const centerDistance = Math.abs((rect.top + rect.bottom) / 2 - vh * 0.52);
+          return { video, rect, ratio, centerDistance };
+        }).filter(item => item.ratio >= 0.18)
+          .sort((a, b) => b.ratio - a.ratio || a.centerDistance - b.centerDistance);
+
+        const nextActive = visible.length ? visible[0].video : null;
+        if (activeMobileVideo && activeMobileVideo !== nextActive) activeMobileVideo.pause();
+        activeMobileVideo = nextActive;
+
+        loopVideos.forEach(video => {
+          if (video !== activeMobileVideo && !video.paused) video.pause();
+        });
+
+        if (activeMobileVideo) {
+          prepareMobileVideo(activeMobileVideo, 'auto');
+          const playPromise = activeMobileVideo.play();
+          if (playPromise && playPromise.catch) playPromise.catch(() => {});
+        }
+
+        // Prepare just one upcoming film while it is still below the viewport.
+        const activeIndex = activeMobileVideo ? loopVideos.indexOf(activeMobileVideo) : -1;
+        const upcoming = loopVideos.slice(activeIndex + 1).find(video => {
+          if (video.dataset.mobileLoaded === 'true') return false;
+          const rect = video.getBoundingClientRect();
+          return rect.top > vh * 0.15 && rect.top < vh * 1.65;
+        });
+        if (upcoming) prepareMobileVideo(upcoming, 'metadata');
+      };
+      const scheduleMobileVideoSync = () => {
+        if (mobileVideoFrame) return;
+        mobileVideoFrame = requestAnimationFrame(syncMobileVideos);
+      };
+      const mobileVideoObserver = new IntersectionObserver(scheduleMobileVideoSync, {
+        rootMargin: '100px 0px',
+        threshold: [0, .18, .35, .65]
+      });
+      loopVideos.forEach(video => {
+        video.preload = 'none';
+        mobileVideoObserver.observe(video);
+      });
+      window.addEventListener('scroll', scheduleMobileVideoSync, { passive: true });
+      window.addEventListener('resize', scheduleMobileVideoSync, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          loopVideos.forEach(video => video.pause());
+          activeMobileVideo = null;
+        } else {
+          scheduleMobileVideoSync();
+        }
+      });
+      scheduleMobileVideoSync();
+    } else {
+      // Original desktop behavior: all short films start near the viewport and pause offscreen.
+      const videos = new IntersectionObserver(entries=>{
+        for (const e of entries) {
+          const video=e.target;
+          if (e.isIntersecting) {
+            if (video.dataset.src && !video.src) {video.src=video.dataset.src; video.load();}
+            const playing=video.play();if (playing?.catch) playing.catch(()=>{});
+          } else video.pause();
+        }
+      }, {rootMargin:'180px 0px 180px 0px',threshold:0});
+      loopVideos.forEach(v=>videos.observe(v));
+    }
   } else {
-    loopVideos.forEach(v=>{if(v.dataset.src)v.src=v.dataset.src;v.muted=true;v.loop=true;v.play().catch(()=>{});});
+    if (mobileCase) {
+      let activeMobileVideo = null;
+      const syncMobileFallback = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const candidates = loopVideos.map(video => {
+          const rect = video.getBoundingClientRect();
+          const visibleHeight = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+          return { video, ratio: visibleHeight / Math.max(1, rect.height), distance: Math.abs((rect.top + rect.bottom) / 2 - vh * .52) };
+        }).filter(item => item.ratio >= .18).sort((a,b)=>b.ratio-a.ratio || a.distance-b.distance);
+        const next = candidates[0]?.video || null;
+        if (activeMobileVideo && activeMobileVideo !== next) activeMobileVideo.pause();
+        activeMobileVideo = next;
+        loopVideos.forEach(video => { if (video !== next) video.pause(); });
+        if (next) {
+          if (next.dataset.src && !next.src) { next.src = next.dataset.src; next.load(); }
+          const playing = next.play(); if (playing?.catch) playing.catch(()=>{});
+        }
+      };
+      window.addEventListener('scroll', syncMobileFallback, {passive:true});
+      window.addEventListener('resize', syncMobileFallback, {passive:true});
+      syncMobileFallback();
+    } else {
+      loopVideos.forEach(v=>{if(v.dataset.src)v.src=v.dataset.src;v.muted=true;v.loop=true;v.play().catch(()=>{});});
+    }
   }
 
   // Draft case routes do not open a broken page.

@@ -1,0 +1,298 @@
+/*
+ * NOVABEV Group — mobile case v1.3.9.9
+ * Built from the 390 px "2 NOVABEV Group Mobile" frame in Cases.fig.
+ * Desktop canvas and desktop CSS are preserved and remain visible above 760 px.
+ */
+
+@font-face {
+  font-family: "Instrument Sans Mobile";
+  src: url("./mobile/fonts/instrument-sans-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans Mobile";
+  src: url("./mobile/fonts/instrument-sans-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Funnel Sans Mobile";
+  src: url("./mobile/fonts/funnel-sans-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.novabev-mobile { display: none; }
+
+@media (max-width: 760px) {
+  body.page-novabev {
+    min-width: 320px;
+    overflow-x: hidden;
+    background: #fff;
+  }
+
+  /* Shared mobile project header: Figma component is 390 × 56, HOME only. */
+  .page-novabev .site-header {
+    height: 56px;
+    background: rgba(255, 255, 255, .98);
+    border-bottom: 1px solid #eeeeee;
+    box-shadow: none;
+  }
+  .page-novabev .case-header-inner {
+    height: 56px;
+    padding-inline: 16px;
+    justify-content: flex-start;
+  }
+  .page-novabev .case-home {
+    display: inline-flex;
+    align-items: center;
+    min-height: 20px;
+    color: #000;
+    font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0;
+    white-space: pre;
+  }
+
+  /* Use the mobile Figma layout, not the desktop absolute-positioned canvas. */
+  .page-novabev .novabev-canvas {
+    display: none !important;
+  }
+  .page-novabev .novabev-mobile {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0 16px;
+  }
+
+  /* Figma title y=106, tag row y=160, first image y=268. */
+  .page-novabev .nv-mobile-heading {
+    margin-top: 106px;
+  }
+  .page-novabev .nv-mobile-title {
+    margin: 0;
+    color: #000;
+    font-family: "Funnel Sans Mobile", "Funnel Sans", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: 0;
+  }
+  .page-novabev .nv-mobile-tags {
+    display: grid;
+    grid-template-columns: repeat(2, 140px);
+    grid-auto-rows: 25px;
+    gap: 8px;
+    width: 288px;
+    margin-top: 24px;
+    justify-content: start;
+    align-items: start;
+  }
+  .page-novabev .nv-mobile-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid #aaaaaa;
+    border-radius: 58px;
+    background: #fff;
+    color: #aaaaaa;
+    font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  /* Mobile Figma gallery frames are sharp-cornered and use the exact source assets. */
+  .page-novabev .nv-mobile-image {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0 !important;
+    background: #e9e9e9;
+  }
+  .page-novabev .nv-mobile-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    border: 0;
+    border-radius: 0 !important;
+  }
+
+  .page-novabev .nv-mobile-hero-images {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 50px;
+  }
+  .page-novabev .nv-mobile-hero-images .nv-mobile-image {
+    aspect-ratio: 358 / 506;
+  }
+
+  /* About / Objective / Solution text is 16/24 Instrument Sans Medium in Figma. */
+  .page-novabev .nv-mobile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+  }
+  .page-novabev .nv-mobile-info--intro {
+    margin-top: 50px;
+  }
+  .page-novabev .nv-mobile-info-row {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  .page-novabev .nv-mobile-info-row h2 {
+    margin: 0 0 16px;
+    color: #000;
+    font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 22px;
+    letter-spacing: 0;
+  }
+  .page-novabev .nv-mobile-info-row p {
+    margin: 0;
+    color: #757575;
+    font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+  .page-novabev .nv-mobile-copy p + p {
+    margin-top: 7px;
+  }
+
+  /* Nostradamus visual direction: two full-width mockups + the two-column Figma mosaic. */
+  .page-novabev .nv-mobile-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .page-novabev .nv-mobile-gallery--nostradamus {
+    margin-top: 50px;
+  }
+  .page-novabev .nv-mobile-gallery--nostradamus > .nv-mobile-image:nth-child(1),
+  .page-novabev .nv-mobile-gallery--nostradamus > .nv-mobile-image:nth-child(2) {
+    aspect-ratio: 358 / 493;
+  }
+  .page-novabev .nv-mobile-masonry {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .page-novabev .nv-mobile-masonry-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .page-novabev .nv-mobile-gallery--nostradamus .nv-mobile-masonry-column:first-child .nv-mobile-image:nth-child(1),
+  .page-novabev .nv-mobile-gallery--nostradamus .nv-mobile-masonry-column:first-child .nv-mobile-image:nth-child(4) {
+    aspect-ratio: 175 / 242;
+  }
+  .page-novabev .nv-mobile-gallery--nostradamus .nv-mobile-masonry-column:first-child .nv-mobile-image:nth-child(2) {
+    aspect-ratio: 175 / 127;
+  }
+  .page-novabev .nv-mobile-gallery--nostradamus .nv-mobile-masonry-column:first-child .nv-mobile-image:nth-child(3) {
+    aspect-ratio: 175 / 187;
+  }
+  .page-novabev .nv-mobile-gallery--nostradamus .nv-mobile-masonry-column:nth-child(2) .nv-mobile-image:nth-child(1),
+  .page-novabev .nv-mobile-gallery--nostradamus .nv-mobile-masonry-column:nth-child(2) .nv-mobile-image:nth-child(2) {
+    aspect-ratio: 175 / 242;
+  }
+  .page-novabev .nv-mobile-gallery--nostradamus .nv-mobile-masonry-column:nth-child(2) .nv-mobile-image:nth-child(3) {
+    aspect-ratio: 175 / 127;
+  }
+  .page-novabev .nv-mobile-gallery--nostradamus .nv-mobile-masonry-column:nth-child(2) .nv-mobile-image:nth-child(4) {
+    aspect-ratio: 175 / 187;
+  }
+
+  /* The second description group and three full-width Nostradamus visuals. */
+  .page-novabev .nv-mobile-info--pairing {
+    margin-top: 100px;
+  }
+  .page-novabev .nv-mobile-gallery--pairing {
+    margin-top: 50px;
+  }
+  .page-novabev .nv-mobile-gallery--pairing .nv-mobile-image:nth-child(1),
+  .page-novabev .nv-mobile-gallery--pairing .nv-mobile-image:nth-child(2) {
+    aspect-ratio: 358 / 506;
+  }
+  .page-novabev .nv-mobile-gallery--pairing .nv-mobile-image:nth-child(3) {
+    aspect-ratio: 358 / 503;
+  }
+
+  /* Myagkov section follows the mobile Figma artboard's text and image sequence. */
+  .page-novabev .nv-mobile-info--myagkov {
+    margin-top: 100px;
+  }
+  .page-novabev .nv-mobile-gallery--myagkov {
+    margin-top: 50px;
+  }
+  .page-novabev .nv-mobile-gallery--myagkov > .nv-mobile-image:nth-child(1) {
+    aspect-ratio: 358 / 506;
+  }
+  .page-novabev .nv-mobile-gallery--myagkov > .nv-mobile-image:nth-child(2) {
+    aspect-ratio: 358 / 251;
+  }
+  .page-novabev .nv-mobile-masonry--myagkov .nv-mobile-masonry-column:first-child .nv-mobile-image {
+    aspect-ratio: 175 / 254;
+  }
+  .page-novabev .nv-mobile-masonry--myagkov .nv-mobile-masonry-column:nth-child(2) .nv-mobile-image {
+    aspect-ratio: 175 / 123;
+  }
+
+  /* Figma Footer / Projects / Mobile: 390 × 170, no top divider. */
+  .page-novabev .case-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    height: 170px;
+    min-height: 170px;
+    margin: 0;
+    padding: 100px 16px 50px;
+    border: 0 !important;
+    background: #fff;
+  }
+  .page-novabev .case-navigation a {
+    display: inline-flex;
+    align-items: flex-start;
+    min-height: 20px;
+    color: #000;
+    font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19.5px;
+    letter-spacing: 0;
+    white-space: pre;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-novabev .scroll-fade {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
