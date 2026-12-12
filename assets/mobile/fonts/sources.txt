@@ -1,0 +1,25 @@
+Official Google Fonts sources used for the approved desktop design.
+Only the four specified static font weights are included.
+WOFF2 conversion retains all glyphs, character mapping and advance metrics.
+CSS uses distinct mobile aliases; desktop font definitions are untouched.
+
+archivo-black-400.woff2
+https://fonts.gstatic.com/s/archivoblack/v23/HTxqL289NzCGg4MzN6KJ7eW6OYs.ttf
+
+funnel-sans-700.woff2
+https://fonts.gstatic.com/s/funnelsans/v3/OpNfno8Dg9bX6Bsp3Wq69RB-VukSVv3aISFAcn6Efg.ttf
+
+instrument-sans-500.woff2
+https://fonts.gstatic.com/s/instrumentsans/v4/pximypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr-yp2JGEJOH9npST3-Qf1.ttf
+
+instrument-sans-700.woff2
+https://fonts.gstatic.com/s/instrumentsans/v4/pximypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr-yp2JGEJOH9npSQi_gf1.ttf
+
+Archivo-OFL.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/OFL.txt
+
+Funnel-OFL.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/funnelsans/OFL.txt
+
+Instrument-OFL.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans/OFL.txt

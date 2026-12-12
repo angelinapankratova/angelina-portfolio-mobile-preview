@@ -1,0 +1,274 @@
+/*
+ * CHUH Matcha — mobile layout
+ * Mobile-only overrides for the approved desktop case.
+ * Desktop styles and desktop media geometry remain untouched.
+ */
+
+/* Use the exact local font files already included with the approved mobile homepage. */
+@font-face {
+  font-family: "Instrument Sans Mobile";
+  src: url("./mobile/fonts/instrument-sans-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans Mobile";
+  src: url("./mobile/fonts/instrument-sans-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Funnel Sans Mobile";
+  src: url("./mobile/fonts/funnel-sans-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo Black Mobile";
+  src: url("./mobile/fonts/archivo-black-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+
+
+@media (max-width: 760px) {
+.case-brand { display: none; }
+  body.page-chuh {
+    --gutter: 20px;
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  /* Project header: back link on the left, portfolio wordmark on the right. */
+  .page-chuh .site-header {
+    height: 48px;
+    background: rgba(255,255,255,.98);
+    border-bottom: 1px solid #eeeeee;
+  }
+  .page-chuh .case-header-inner {
+    height: 48px;
+    padding-inline: 20px;
+    justify-content: space-between;
+  }
+  .page-chuh .case-home {
+    font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 17px;
+    letter-spacing: 0;
+  }
+  .page-chuh .case-brand {
+    display: block;
+    font-family: "Archivo Black Mobile", "Archivo Black", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  /* Title, three discipline pills and the main video follow the 390 px Figma frame. */
+  .page-chuh .case-hero {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 105px 20px 0;
+    overflow: visible;
+    isolation: auto;
+  }
+  .page-chuh .case-title-block {
+    position: static;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+  }
+  .page-chuh .case-title-block h1 {
+    margin: 0;
+    font-family: "Funnel Sans Mobile", "Funnel Sans", sans-serif;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 36.6px;
+    letter-spacing: 0;
+    color: #000000;
+  }
+  .page-chuh .case-title-block .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .page-chuh .case-title-block .tag {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 25px;
+    padding: 0 15px;
+    border: 1px solid #aaaaaa;
+    border-radius: 100px;
+    background: #ffffff;
+    color: #aaaaaa;
+    font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .page-chuh .main-video-frame {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin-top: 26px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e9e9e9;
+  }
+  .page-chuh .main-film-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .page-chuh .main-film-play {
+    width: 46px;
+    height: 46px;
+    border: 1px solid #eeeeee;
+    background: rgba(255,255,255,.96);
+  }
+  .page-chuh .main-film-play svg {
+    width: 20px;
+    height: 20px;
+    margin-left: 2px;
+  }
+
+  /* About / Objective / Solution: one-column reading order from the mobile Figma. */
+  .page-chuh .case-description {
+    width: 100%;
+    min-height: 0;
+    margin-top: 41px;
+    padding: 0 20px;
+    background: #ffffff;
+  }
+  .page-chuh .case-info-row,
+  .page-chuh .case-info-row.solution-row {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    margin: 0 0 48px;
+  }
+  .page-chuh .case-info-row h2 {
+    margin: 0 0 15px;
+    font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 21.2px;
+    color: #000000;
+  }
+  .page-chuh .case-info-row p {
+    margin: 0;
+    color: #757575;
+    font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18.2px;
+  }
+  .page-chuh .case-info-paragraphs p + p {
+    margin-top: 10px;
+  }
+  .page-chuh .case-info-row.solution-row {
+    margin-bottom: 0;
+  }
+
+  /* Every named Figma gallery frame becomes a full-width 16:9 mobile frame.
+     Existing desktop order is retained; paired desktop rows stack top-to-bottom. */
+  .page-chuh .case-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin-top: 50px;
+    padding: 0 20px;
+  }
+  .page-chuh .media-row,
+  .page-chuh .media-row-small-large,
+  .page-chuh .media-row-large-small,
+  .page-chuh .media-row-half,
+  .page-chuh .media-row-full {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: visible;
+    align-items: start;
+  }
+  .page-chuh .gallery-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e9e9e9;
+  }
+  .page-chuh .gallery-media img,
+  .page-chuh .gallery-media video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  /* Previous / Next retain the exact desktop destinations and become thumb-friendly. */
+  .page-chuh .case-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: auto;
+    min-height: 0;
+    margin: 56px 20px 0;
+    padding: 26px 0 84px;
+    border-top: 1px solid #eeeeee;
+  }
+  .page-chuh .case-navigation a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: #000000;
+    font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+}
+
+/* Preserve the native reduced-motion accessibility preference. */
+@media (prefers-reduced-motion: reduce) {
+  .page-chuh .scroll-fade {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

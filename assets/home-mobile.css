@@ -1,0 +1,316 @@
+/* Mobile homepage only. Geometry and artwork: 01 Mobile.fig; header updated
+   from 01 Header.fig. Contact keeps the requested 16px on both sides.
+   This sheet is loaded only at widths <=760px. Desktop files are unchanged. */
+@import url('mobile/fonts/mobile-fonts.css');
+@font-face {
+  font-family:'Angelina Mobile Inter';
+  src:url('mobile/fonts/InterBold.ttf') format('truetype');
+  font-style:normal; font-weight:700; font-display:swap;
+  unicode-range:U+0026;
+}
+
+html { scroll-padding-top:56px; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+.page-home {
+  --gutter:16px;
+  --mobile-heading:88px;
+  --mobile-instrument:'Angelina Mobile Instrument','Instrument Sans',sans-serif;
+  --mobile-funnel:'Angelina Mobile Funnel','Funnel Sans',sans-serif;
+  font-family:var(--mobile-instrument);
+}
+.page-home #about,.page-home #projects,.page-home #projects-2,
+.page-home #projects-others,.page-home #contact { scroll-margin-top:0; }
+.page-home .home-desktop-copy { display:none; }
+.page-home .home-mobile-copy { display:inline; }
+.page-home .mobile-linebreak { display:block; }
+.page-home button { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.page-home .project-visual { touch-action:manipulation; }
+/* A tap may move native dialog focus without indicating keyboard navigation. */
+.page-home[data-mobile-input='pointer'] .mobile-menu button:focus-visible,
+.page-home[data-mobile-input='pointer'] .mobile-menu a:focus-visible,
+.page-home[data-mobile-input='pointer'] .mobile-header-actions button:focus-visible { outline:none; }
+
+/* Fixed header. Dropdown and full-screen menu never participate in its layout. */
+.page-home .site-header { height:56px; background:#fff; }
+.page-home .header-inner { padding:0 16px 0 15px; }
+.page-home .brand {
+  font-family:'Angelina Mobile Archivo','Archivo Black',sans-serif;
+  font-size:23px; line-height:25px; display:flex; align-items:center;
+  flex:none; width:156px; height:44px;
+}
+.page-home .main-nav,.page-home .header-social { display:none; }
+.page-home .mobile-header-actions { display:flex; align-items:center; gap:0; height:43px; }
+.mobile-header-actions button,.mobile-menu button {
+  appearance:none; border:0; border-radius:0; padding:0; background:none;
+  color:#000; font:500 16px/20px var(--mobile-instrument); cursor:pointer;
+}
+.mobile-language { position:relative; flex:none; width:44px; height:43px; z-index:2; }
+.mobile-language-toggle { position:relative; width:44px; height:43px; text-align:left; }
+.mobile-language-toggle > span { position:absolute; left:3px; top:13px; }
+.mobile-language-chevron {
+  position:absolute; width:12.5px; height:8.5px; left:26.75px; top:20.75px;
+  transition:transform 240ms cubic-bezier(.22,1,.36,1);
+}
+.mobile-language.is-open .mobile-language-chevron { transform:rotate(180deg); }
+.mobile-language-options {
+  position:absolute; top:44px; left:0; width:44px; height:88px; margin:0;
+  padding:4px; border:1px solid #aaa; border-radius:100px; background:#fff;
+  display:flex; flex-direction:column; gap:10px;
+  opacity:0; transform:translateY(-5px); transform-origin:top;
+  transition:opacity 180ms ease,transform 180ms cubic-bezier(.22,1,.36,1);
+}
+.mobile-language-options[hidden] { display:none; }
+.mobile-language.is-open .mobile-language-options { opacity:1; transform:none; }
+.mobile-language-options .mobile-language-option {
+  display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px;
+  position:relative; border-radius:50%; font:500 16px/20px var(--mobile-instrument);
+}
+.mobile-language-option::before { content:''; position:absolute; inset:-5px; }
+.mobile-language-option[aria-current='true'] { background:#eee; }
+.mobile-language-options .mobile-language-option:disabled { color:#757575; opacity:1; cursor:default; }
+.mobile-menu-toggle { width:35px; height:43px; position:relative; }
+.mobile-menu-toggle img { position:absolute; left:13px; top:14.75px; width:22px; height:16.5px; }
+
+.page-home .mobile-menu {
+  inset:0; margin:0; padding:0; border:0; width:100%; max-width:none;
+  height:100vh; height:100dvh; max-height:none; background:#fff; color:#000;
+  overflow:auto; overscroll-behavior:contain;
+  font-family:var(--mobile-instrument);
+  opacity:0; transform:translateY(-16px);
+  transition:opacity 420ms cubic-bezier(.22,1,.36,1),transform 420ms cubic-bezier(.22,1,.36,1);
+}
+.page-home .mobile-menu[open] { display:block; }
+.mobile-menu::backdrop { background:rgba(255,255,255,.82); }
+.page-home .mobile-menu.is-open { opacity:1; transform:translateY(0); }
+.page-home .mobile-menu.is-closing { pointer-events:none; }
+.mobile-menu-close { position:absolute; right:16px; top:16px; width:44px; height:44px; display:grid; place-items:center; }
+.mobile-menu-close img { width:28px; height:28px; }
+.mobile-menu-nav { margin:78px 16px 0; display:flex; flex-direction:column; }
+.mobile-menu-nav a {
+  display:flex; align-items:center; min-height:53px; width:100%;
+  font:500 24px/29px var(--mobile-instrument);
+  opacity:0; transform:translateY(12px);
+  transition:opacity 380ms ease,transform 480ms cubic-bezier(.22,1,.36,1);
+}
+.mobile-menu.is-open .mobile-menu-nav a { opacity:1; transform:none; }
+.mobile-menu.is-open .mobile-menu-nav a:nth-child(1) { transition-delay:60ms; }
+.mobile-menu.is-open .mobile-menu-nav a:nth-child(2) { transition-delay:100ms; }
+.mobile-menu.is-open .mobile-menu-nav a:nth-child(3) { transition-delay:140ms; }
+.mobile-menu-social {
+  display:flex; align-items:center; gap:8px; margin:32px 0 24px 8px;
+  opacity:0; transform:translateY(10px);
+  transition:opacity 380ms ease,transform 480ms cubic-bezier(.22,1,.36,1);
+}
+.mobile-menu.is-open .mobile-menu-social { opacity:1; transform:none; transition-delay:180ms; }
+.mobile-menu-social a { width:44px; height:44px; display:grid; place-items:center; }
+.mobile-menu-social a:last-child { width:41px; }
+.mobile-menu-social .mobile-instagram { width:26px; height:26px; }
+.mobile-menu-social .mobile-behance { width:30px; height:20px; }
+
+/* Four-line headline, retaining the original letter-by-letter animation. */
+.page-home .hero { height:calc(var(--mobile-heading) * 4 + 396px); }
+.page-home .hero-scroll-content { opacity:1 !important; transform:none !important; }
+.page-home .hero-title {
+  top:106px; left:16px; right:16px; width:auto; display:block;
+  font:700 var(--mobile-heading)/1 var(--mobile-instrument); letter-spacing:0;
+  white-space:nowrap;
+}
+.page-home .hero-first-line,.page-home .hero-second-line { display:block; }
+/* Keep the real i visible in WebKit. Only its dot is painted separately;
+   the original per-letter opacity animation applies to both together. */
+.page-home .hero-i .reveal-letter {
+  position:relative; background-image:none;
+  -webkit-background-clip:border-box; background-clip:border-box;
+  color:var(--ink); -webkit-text-fill-color:var(--ink);
+}
+.page-home .hero-i .reveal-letter::after {
+  content:''; position:absolute; pointer-events:none;
+  left:.055em; top:var(--mobile-i-dot-top,.233636em);
+  width:.160em; height:.162em; background:var(--accent);
+}
+.page-home .skill-lines {
+  inset:auto 16px auto 16px; top:calc(var(--mobile-heading) * 4 + 162px);
+  height:184px;
+}
+.page-home .skill-line { display:contents; }
+.page-home .skill-pill {
+  position:absolute; height:40px; padding:0; border:2px solid #333;
+  font:500 16px/20px var(--mobile-instrument);
+}
+.page-home [data-skill='key-visuals'] { left:0; top:0; width:139px; }
+.page-home [data-skill='motion-design'] { left:147px; top:0; width:164px; }
+.page-home [data-skill='generative-ai'] { left:calc(50% - 79px); top:48px; width:156px; }
+.page-home [data-skill='art-direction'] { left:0; top:96px; width:158px; }
+.page-home [data-skill='3d'] { left:166px; top:96px; width:74px; }
+.page-home [data-skill='visual-identity'] { right:151px; top:144px; width:171px; }
+.page-home [data-skill='ux-ui-design'] { right:0; top:144px; width:143px; }
+
+.page-home .home-about { min-height:0; }
+.page-home .about-inner {
+  display:block; padding:46px 16px 45px;
+}
+.page-home .about-years { font:700 18px/22px var(--mobile-instrument); min-height:0; margin-bottom:12px; }
+.page-home .about-description { font:500 16px/24px var(--mobile-instrument); min-height:0; max-width:none; }
+
+/* Featured cases: title, two rows of tags, description, then cover. */
+.page-home .featured-project {
+  height:auto; min-height:0; display:flex; flex-direction:column; gap:0;
+  padding:50px 16px 25px; overflow:clip;
+}
+.page-home .section-kicker {
+  position:relative; left:auto; top:auto; order:0; margin:0 0 50px;
+  font:700 18px/22px var(--mobile-instrument);
+}
+.page-home .featured-copy { position:relative; top:auto; left:auto; width:100%; order:1; }
+.page-home .featured-copy h3 { font:700 24px/30px var(--mobile-funnel); }
+.page-home .featured-copy .tag-row {
+  display:grid; grid-template-columns:repeat(2,140px); gap:8px; margin-top:16px;
+  justify-content:start; align-items:center;
+}
+.page-home .featured-copy .tag {
+  width:140px; min-width:0; height:25px; padding:0; flex:none;
+  font:500 14px/19.5px var(--mobile-instrument); border:1px solid #aaa; color:#aaa;
+}
+.page-home .featured-copy p { margin-top:16px; font:500 16px/24px var(--mobile-instrument); }
+.page-home .featured-visual.project-visual {
+  position:relative; top:auto; right:auto; width:100%; height:auto;
+  flex:none; aspect-ratio:358 / 297; order:2; margin-top:25px;
+}
+.page-home .featured-project-second { padding-top:25px; }
+.page-home .featured-project-second .featured-copy p { margin-top:13px; }
+.page-home .featured-project-second .featured-visual { margin-top:21px; }
+.page-home .project-visual picture { display:contents; }
+.page-home .project-visual img { object-position:center !important; }
+.page-home .project-visual .hover-view { display:none; }
+.page-home .project-visual:hover img { transform:none; }
+.page-home .project-visual:active { filter:brightness(.98); }
+
+/* Single-column project covers retain the exact Figma image crop and radius. */
+.page-home .other-projects { padding:25px 16px 50.8552px; }
+.page-home .other-projects-inner { display:grid; grid-template-columns:minmax(0,1fr); gap:19.8552px; }
+.page-home .other-row { display:contents; }
+.page-home .grid-project { position:relative; min-width:0; }
+.page-home .grid-meta {
+  display:flex; flex-direction:column; justify-content:start; align-items:start;
+  gap:4px; min-height:44px; padding:0 4.89071px;
+}
+.page-home .grid-meta h3 { font:700 16px/20px var(--mobile-funnel); flex-shrink:1; }
+/* Approved desktop ampersand: Inter Bold. Keep the mobile size and spacing. */
+.page-home .grid-meta h3 .sc-ampersand {
+  font:700 16px/20px 'Angelina Mobile Inter','Inter',sans-serif;
+  font-feature-settings:normal; color:inherit;
+}
+.page-home .hero-second-line .mobile-fi-ligature {
+  font-variant-ligatures:common-ligatures;
+  font-feature-settings:"liga" 1;
+}
+.page-home .grid-meta > span {
+  display:block; max-width:100%; overflow:visible; text-overflow:clip; white-space:normal;
+  text-align:left; color:#aaa; font:500 12px/19.5px var(--mobile-instrument);
+}
+.page-home .grid-meta > .home-desktop-copy { display:none; }
+.page-home .grid-meta .mobile-category-separator { display:inline-block; width:.284em; height:1em; vertical-align:baseline; overflow:visible; }
+.page-home .grid-media { width:100%; height:auto; aspect-ratio:732 / 673; margin-top:8px; }
+
+/* Three-line contact headline and the original bottom-aligned Back to top link. */
+.page-home .contact-headline { height:auto; padding:50px 16px 101px; }
+.page-home .contact-title {
+  width:100%; max-width:var(--mobile-contact-max-width,100%); min-width:0;
+  white-space:normal;
+  display:flex; flex-direction:column; align-items:flex-start;
+  /* The 64px fallback fits the supplied font at the supported minimum width.
+     JS resolves the actual width and font size synchronously, then on resize
+     and after font loading; it never relies on vw or cqw. */
+  font:700 var(--mobile-contact-size,64px)/1 var(--mobile-instrument);
+  letter-spacing:-.034em;
+}
+.page-home .contact-title .motion-word-mask {
+  display:block; width:100%; max-width:none; min-width:0;
+}
+.page-home .site-footer { height:auto; min-height:0; padding:0 0 50px; }
+.page-home .site-footer .footer-inner { display:flex; flex-direction:column; gap:0; padding:0 16px; }
+.page-home .footer-info { width:100%; height:114px; display:block; }
+.page-home .footer-inner h3 { position:relative; top:-2px; margin:0 0 22px; font:700 24px/30px var(--mobile-funnel); }
+.page-home .footer-inner a:not(.back-top) { font:500 16px/24px var(--mobile-instrument); }
+.page-home .footer-info a { display:block; width:fit-content; }
+.page-home .footer-info a + a { margin-top:16px; }
+.page-home .footer-social-links {
+  width:100%; height:74px; margin-top:50px; display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:8px;
+  grid-template-rows:52px 24px; align-items:start;
+}
+.page-home .footer-social-links h3 { grid-column:1 / -1; margin:0; }
+.page-home .footer-social-links a { white-space:nowrap; }
+.page-home .site-footer .back-top {
+  position:relative; right:auto; top:auto; align-self:flex-end;
+  margin:100px 0 0; font:500 16px/24px var(--mobile-instrument);
+  width:max-content; max-width:100%; height:24px;
+}
+
+@media (max-width:353px) {
+  .page-home [data-skill='visual-identity'] { left:0; right:auto; width:calc((100% - 8px) / 2 + 14px); }
+  .page-home [data-skill='ux-ui-design'] { right:0; width:calc((100% - 8px) / 2 - 14px); }
+}
+@media (max-width:342px) {
+  .page-home [data-skill='key-visuals'] { width:calc((100% - 8px) / 2 - 12.5px); }
+  .page-home [data-skill='motion-design'] { left:auto; right:0; width:calc((100% - 8px) / 2 + 12.5px); }
+}
+@media (max-width:324px) {
+  .page-home { --mobile-heading:calc((100vw - 32px) * 88 / 293); }
+}
+@media (max-width:350px) {
+  .page-home .footer-social-links { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:52px 24px 24px; row-gap:16px; height:130px; }
+  .page-home .footer-social-links h3 { margin-bottom:-16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mobile-menu,.mobile-menu-nav a,.mobile-menu-social,.mobile-language-options,.mobile-language-chevron { transition:none !important; }
+}
+
+/* Append after the current mobile styles. No new layout wrappers are needed.
+   JS adds mobile-scroll-active only after IntersectionObserver is ready. */
+@media (max-width:760px) {
+  .page-home.mobile-scroll-active .mobile-scroll-item {
+    opacity:0 !important;
+    transform:translate3d(0,28px,0) !important;
+    transition:transform 650ms cubic-bezier(.22,1,.36,1),opacity 550ms ease !important;
+    transition-delay:var(--mobile-reveal-delay,0ms) !important;
+  }
+  .page-home.mobile-scroll-active .mobile-scroll-item.is-mobile-revealed {
+    opacity:1 !important;
+    transform:translate3d(0,0,0) !important;
+  }
+  /* The new cover entrance replaces the desktop scroll-linked white veil.
+     Otherwise opacity would be applied twice and reset when scrolling back. */
+  .page-home.mobile-scroll-active .project-visual::before {
+    opacity:0 !important;
+    transition:none !important;
+  }
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce) {
+  .js-motion .page-home .hero-title .reveal-letter {
+    opacity:1 !important;
+    transition:none !important;
+  }
+  /* Semantic selectors remain effective after JS removes reveal classes.
+     In particular, the desktop script keeps its initial reduced-motion value
+     and can continue updating grid metadata variables after a live change. */
+  .page-home .home-about .about-years,
+  .page-home .home-about .about-description,
+  .page-home .featured-project .section-kicker,
+  .page-home .featured-project .featured-copy,
+  .page-home .featured-project .featured-visual,
+  .page-home .other-projects .grid-meta,
+  .page-home .other-projects .grid-media,
+  .page-home .contact-title .motion-word,
+  .page-home .site-footer .footer-info,
+  .page-home .site-footer .footer-social-links,
+  .page-home .site-footer .back-top {
+    opacity:1 !important;
+    transform:none !important;
+    transition:none !important;
+    transition-delay:0ms !important;
+  }
+  .page-home .project-visual::before {
+    opacity:0 !important;
+    transition:none !important;
+  }
+}

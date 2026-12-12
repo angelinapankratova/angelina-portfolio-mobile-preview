@@ -1,0 +1,245 @@
+/* TEOS Pro — Figma-aligned case page. No shared styles are changed. */
+.teos-pro-canvas {
+  position:relative;
+  width:100%;
+  max-width:1920px;
+  margin-inline:auto;
+  aspect-ratio:1920 / 8026;
+  container-type:inline-size;
+  background:#fff;
+}
+.teos-pro-title {
+  position:absolute;
+  left:3.958333cqw;
+  top:7.34375cqw;
+  margin:0;
+  color:#000;
+  font:700 2.5cqw/1.25 'Funnel Sans',sans-serif;
+  white-space:nowrap;
+}
+.teos-pro-tags {
+  position:absolute;
+  left:3.958333cqw;
+  top:11.71875cqw;
+  display:flex;
+  gap:.416667cqw;
+  align-items:center;
+}
+.teos-pro-tags span {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:7.291667cqw;
+  height:1.302083cqw;
+  border:1px solid #aaa;
+  border-radius:999px;
+  color:#999;
+  font:500 .572917cqw/1 'Instrument Sans',sans-serif;
+  white-space:nowrap;
+}
+.teos-pro-hero-image {
+  position:absolute;
+  left:3.958333cqw;
+  top:15.625cqw;
+  width:92.083333cqw;
+  height:51.822917cqw;
+  margin:0;
+  overflow:hidden;
+}
+.teos-pro-hero-image img,
+.teos-pro-media img,
+.teos-pro-media video {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+}
+.teos-pro-description {
+  position:absolute;
+  left:0;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+}
+.teos-pro-campaign-description {
+  top:72.604167cqw;
+  height:22.03125cqw;
+}
+.teos-pro-site-description {
+  top:291.614583cqw;
+  height:18.645833cqw;
+}
+.teos-pro-info-row {
+  display:grid;
+  grid-template-columns:15.520833cqw minmax(0,45.729167cqw);
+  margin-left:3.958333cqw;
+  padding-top:.729167cqw;
+  align-items:start;
+}
+.teos-pro-about-row {height:4.322917cqw;}
+.teos-pro-objective-row {height:4.270833cqw;}
+.teos-pro-campaign-description .teos-pro-solution-row {height:13.4375cqw;}
+.teos-pro-site-description .teos-pro-solution-row {height:10.052083cqw;}
+.teos-pro-info-row h2 {
+  margin:0;
+  color:#000;
+  font:700 .729167cqw/1.214286 'Instrument Sans',sans-serif;
+}
+.teos-pro-info-row p,
+.teos-pro-copy {
+  margin:0;
+  color:#757575;
+  font:500 .677083cqw/1.5 'Instrument Sans',sans-serif;
+}
+.teos-pro-copy p {margin:0;}
+.teos-pro-copy p + p {margin-top:.416667cqw;}
+.teos-pro-campaign-gallery,
+.teos-pro-site-gallery {
+  position:absolute;
+  left:0;
+  width:100%;
+}
+.teos-pro-campaign-gallery {top:94.322917cqw;height:197.291667cqw;}
+.teos-pro-site-gallery {top:310.260417cqw;height:107.760417cqw;}
+.teos-pro-media {
+  position:absolute;
+  margin:0;
+  overflow:hidden;
+  background:#f0f0f0;
+}
+.teos-pro-video-one {
+  left:3.958333cqw;
+  top:5.520833cqw;
+  width:92.135417cqw;
+  height:51.822917cqw;
+  background:#eee;
+}
+.teos-pro-video-one video {position:absolute;inset:0;}
+.teos-pro-play {
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  width:70px;
+  height:70px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#fff;
+  color:#111;
+  box-shadow:0 2px 14px #0002;
+  cursor:pointer;
+}
+.teos-pro-play[hidden] {display:none;}
+.teos-pro-play svg {width:24px;height:24px;}
+.teos-pro-bus-shelter {
+  left:3.958333cqw;top:57.760417cqw;width:30.416667cqw;height:40.833333cqw;
+}
+.teos-pro-billboard {
+  left:34.791667cqw;top:57.760417cqw;width:61.25cqw;height:40.833333cqw;
+}
+.teos-pro-campaign-banner {
+  left:3.958333cqw;top:99.010417cqw;width:92.135417cqw;height:51.822917cqw;
+}
+.teos-pro-video-two {
+  left:3.958333cqw;top:151.25cqw;width:61.25cqw;height:40.833333cqw;
+}
+.teos-pro-bottles {
+  position:absolute;
+  left:65.625cqw;top:151.25cqw;
+  width:30.46875cqw;height:40.833333cqw;
+  margin:0;
+  overflow:hidden;
+}
+.teos-pro-bottles img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+}
+.teos-pro-site-gallery .teos-pro-media {position:absolute;}
+.teos-site-mockup {left:3.958333cqw;top:5.208333cqw;width:45.833333cqw;height:30.520833cqw;}
+.teos-site-visual-6 {left:50.208333cqw;top:5.208333cqw;width:15cqw;height:15.052083cqw;}
+.teos-site-visual-7 {left:65.625cqw;top:5.208333cqw;width:15cqw;height:15.052083cqw;}
+.teos-site-visual-8 {left:81.041667cqw;top:5.208333cqw;width:15cqw;height:15.052083cqw;}
+.teos-site-visual-9 {left:50.208333cqw;top:20.677083cqw;width:15cqw;height:15.052083cqw;}
+.teos-site-visual-10 {left:65.625cqw;top:20.677083cqw;width:15cqw;height:15.052083cqw;}
+.teos-site-visual-11 {left:81.041667cqw;top:20.677083cqw;width:15cqw;height:15.052083cqw;}
+.teos-site-visual-12 {left:3.90625cqw;top:36.145833cqw;width:22.760417cqw;height:19.53125cqw;}
+.teos-site-visual-13 {left:27.083333cqw;top:36.145833cqw;width:22.708333cqw;height:26.041667cqw;}
+.teos-site-visual-14 {left:3.958333cqw;top:56.09375cqw;width:22.708333cqw;height:26.041667cqw;}
+.teos-site-visual-15 {left:27.083333cqw;top:62.604167cqw;width:22.708333cqw;height:19.53125cqw;}
+.teos-site-visual-16 {left:50.208333cqw;top:36.145833cqw;width:45.833333cqw;height:45.989583cqw;}
+.teos-site-visual-17 {left:3.90625cqw;top:82.552083cqw;width:22.708333cqw;height:25.208333cqw;}
+.teos-site-visual-18 {left:27.083333cqw;top:82.552083cqw;width:22.65625cqw;height:25.15625cqw;}
+.teos-site-visual-19 {left:50.208333cqw;top:82.552083cqw;width:22.708333cqw;height:25.15625cqw;}
+.teos-site-visual-20 {left:73.333333cqw;top:82.552083cqw;width:22.708333cqw;height:25.15625cqw;}
+.teos-pro-home-cover img {object-position:right center;}
+
+@media (max-width:760px) {
+  .teos-pro-canvas {
+    container-type:normal;
+    aspect-ratio:auto;
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:none;
+    height:auto;
+    padding:100px 20px 30px;
+  }
+  .teos-pro-title {position:static;font:700 clamp(30px,8vw,40px)/1.15 'Funnel Sans',sans-serif;}
+  .teos-pro-tags {position:static;display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 28px;}
+  .teos-pro-tags span {width:auto;height:24px;padding:0 12px;font:500 10px/1 'Instrument Sans',sans-serif;}
+  .teos-pro-hero-image,.teos-pro-description,.teos-pro-campaign-gallery,.teos-pro-site-gallery {
+    position:relative;left:auto;top:auto;width:100%;height:auto;
+  }
+  .teos-pro-hero-image {aspect-ratio:1768 / 995;}
+  .teos-pro-description {display:flex;gap:22px;padding:30px 0;}
+  .teos-pro-info-row {display:flex;flex-direction:column;gap:8px;margin:0;padding:0;height:auto!important;}
+  .teos-pro-info-row h2 {font:700 14px/1.3 'Instrument Sans',sans-serif;}
+  .teos-pro-info-row p,.teos-pro-copy {font:500 13px/1.5 'Instrument Sans',sans-serif;}
+  .teos-pro-copy p + p {margin-top:8px;}
+  .teos-pro-campaign-gallery,.teos-pro-site-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
+  .teos-pro-campaign-gallery .teos-pro-media,
+  .teos-pro-site-gallery .teos-pro-media,
+  .teos-pro-bottles {position:relative;left:auto;top:auto;width:100%;height:auto;min-width:0;}
+  .teos-pro-video-one,.teos-pro-campaign-banner {grid-column:1 / -1;aspect-ratio:1768 / 995;}
+  .teos-pro-bus-shelter {aspect-ratio:584 / 784;}
+  .teos-pro-billboard {aspect-ratio:1176 / 784;}
+  .teos-pro-video-two {aspect-ratio:1176 / 784;}
+  .teos-pro-bottles {aspect-ratio:585 / 784;}
+  .teos-pro-site-gallery .teos-site-mockup,
+  .teos-pro-site-gallery .teos-site-visual-16 {grid-column:1 / -1;aspect-ratio:1.5;}
+  .teos-pro-site-gallery .teos-pro-media {aspect-ratio:1;}
+  .teos-pro-site-gallery .teos-site-visual-12,
+  .teos-pro-site-gallery .teos-site-visual-15 {aspect-ratio:437 / 375;}
+  .teos-pro-site-gallery .teos-site-visual-13,
+  .teos-pro-site-gallery .teos-site-visual-14 {aspect-ratio:436 / 500;}
+  .teos-pro-site-gallery .teos-site-visual-17,
+  .teos-pro-site-gallery .teos-site-visual-18,
+  .teos-pro-site-gallery .teos-site-visual-19,
+  .teos-pro-site-gallery .teos-site-visual-20 {aspect-ratio:436 / 483;}
+  .teos-pro-bottles img {position:absolute;}
+  .page-teos-pro .case-navigation {min-height:110px;padding:60px 20px 20px;}
+}
+
+
+/* Figma-accurate crops for the TEOS Pro website visual gallery. */
+.teos-pro-site-gallery .teos-pro-media img {
+  object-fit:fill;
+}
+
+/* Figma match — the final TEOS Pro cutout pair (Img 19 + Img 20).
+   Keep the original side-by-side frame positions and dimensions.
+   Both transparent images sit on the same white canvas as in Figma. */
+.teos-pro-site-gallery .teos-site-visual-19,
+.teos-pro-site-gallery .teos-site-visual-20 {
+  background:#fff;
+}
+.teos-pro-site-gallery .teos-site-visual-19 img,
+.teos-pro-site-gallery .teos-site-visual-20 img {
+  object-fit:fill;
+}

@@ -1,0 +1,29 @@
+/* Mobile-only aliases: original desktop font families stay unchanged. */
+@font-face {
+  font-family: 'Angelina Mobile Archivo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./archivo-black-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Angelina Mobile Funnel';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./funnel-sans-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Angelina Mobile Instrument';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./instrument-sans-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Angelina Mobile Instrument';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./instrument-sans-700.woff2') format('woff2');
+}

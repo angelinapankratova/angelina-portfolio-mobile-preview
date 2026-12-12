@@ -1,0 +1,122 @@
+
+/* Paritetbank case — based on Portfolio(3).fig, 1920 × 14947 px.
+   Main canvas ends at y=14807; the shared case navigation occupies the final 140px.
+   The 1920px composition remains centered on wider screens, matching CHUH and NOVABEV. */
+.paritetbank-canvas {
+  position:relative;
+  width:100%;
+  max-width:1920px;
+  margin-inline:auto;
+  aspect-ratio:1920 / 14807;
+  container-type:inline-size;
+  background:#fff;
+}
+.pb-title {
+  position:absolute;
+  margin:0;
+  color:#000;
+  font:700 2.5cqw/1.25 'Funnel Sans',sans-serif;
+  white-space:nowrap;
+}
+.pb-tags {
+  position:absolute;
+  display:flex;
+  align-items:center;
+  gap:.416667cqw;
+}
+.pb-tags .pb-tag {
+  display:flex;
+  flex:0 0 7.291667cqw;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  height:1.302083cqw;
+  padding:0;
+  border:1px solid #aaa;
+  border-radius:999px;
+  color:#aaa;
+  font:500 .572917cqw/1.015625cqw 'Instrument Sans',sans-serif;
+  white-space:nowrap;
+}
+.pb-description {
+  position:absolute;
+  left:0;
+  top:72.604167cqw;
+  width:100%;
+  height:13.333333cqw;
+}
+.pb-info-label,
+.pb-info-copy {
+  position:absolute;
+  margin:0;
+}
+.pb-info-label {
+  left:3.958333cqw;
+  width:7.291667cqw;
+  color:#000;
+  font:700 .729167cqw/.885417cqw 'Instrument Sans',sans-serif;
+}
+.pb-info-copy {
+  left:19.479167cqw;
+  width:45.677083cqw;
+  color:#757575;
+  font:500 .677083cqw/1.015625cqw 'Instrument Sans',sans-serif;
+  white-space:pre-line;
+}
+.pb-info-about-label {top:.729167cqw;}
+.pb-info-about-copy {top:.625cqw;height:2.03125cqw;}
+.pb-info-objective-label {top:4.010417cqw;}
+.pb-info-objective-copy {top:3.90625cqw;height:2.03125cqw;}
+.pb-info-solution-label {top:7.291667cqw;}
+.pb-info-solution-copy {top:7.1875cqw;height:5.833333cqw;}
+.pb-info-solution-copy > span {display:block;}
+.pb-info-solution-copy > span + span {margin-top:.55em;}
+
+.pb-group,
+.pb-visual {
+  position:absolute;
+}
+.pb-group {
+  left:0;
+  width:100%;
+  isolation:isolate;
+}
+.pb-visual {
+  display:block;
+  margin:0;
+  overflow:hidden;
+  background:#e9e9e9;
+}
+.pb-visual img,
+.pb-visual video {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+}
+.pb-video video {
+  background:#e9e9e9;
+}
+.pb-gif2 {
+  left:3.958333cqw;
+  top:760.78125cqw;
+  width:92.083333cqw;
+  height:10.416667cqw;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+}
+.pb-gif2 img {
+  width:60.416667cqw;
+  height:100%;
+  object-fit:contain;
+}
+
+/* The project header, title, tags and Previous/Next navigation are intentionally
+   not assigned scroll-fade. Only the case content follows the shared reveal system. */
+@media (max-width:760px) {
+  /* Mobile layout is intentionally deferred with the rest of the portfolio. */
+  .paritetbank-canvas {min-width:320px;}
+}

@@ -1,0 +1,57 @@
+/* NOVABEV Group — only added for the new case. Original v16 styles untouched.
+   Source: Portfolio(2).fig, desktop frame 1920 × 8308 px.
+   The design uses 76px side gutters on 1920px. At wider viewports,
+   the full 1920px composition is centered, identical to the existing CHUH case.
+   1cqw = 19.2px on the original 1920px frame. */
+.novabev-canvas {
+  position:relative;
+  width:100%; max-width:1920px;
+  height:auto; aspect-ratio:1920 / 8168; /* 8168px at 1920, navigation 140px below */
+  margin-inline:auto;
+  container-type:inline-size;
+  background:#fff;
+}
+.nv-project-title {
+  position:absolute;
+  margin:0;
+  color:#000;
+  font:700 2.5cqw/1.25 'Funnel Sans',sans-serif; /* 48/60px */
+  white-space:nowrap;
+}
+.nv-tags {position:absolute;display:flex;align-items:center;gap:.416667cqw;}
+.nv-tags .tag {
+  flex:0 0 7.291667cqw; /* 140px in Figma */
+  min-width:0;
+  height:1.302083cqw;
+  border:1px solid #aaa;
+  border-radius:999px;
+  color:#aaa;
+  font:500 .625cqw/1 'Instrument Sans',sans-serif;
+  padding:0;
+}
+.nv-section {position:absolute;width:100%;isolation:isolate;}
+.nv-section.scroll-fade {transition:opacity 130ms linear;transform:none !important;}
+.nv-photo {position:absolute;margin:0;display:block;overflow:hidden;background:#e9e9e9;}
+.nv-photo img {width:100%;height:100%;display:block;max-width:none;object-fit:fill;}
+.nv-info-label,.nv-info-copy {position:absolute;margin:0;}
+.nv-info-label {font:700 .7291667cqw/1.2142857 'Instrument Sans',sans-serif;color:#000;} /* 14px/17px */
+.nv-info-copy {
+  font:500 .6770833cqw/1.5 'Instrument Sans',sans-serif;
+  color:#757575;
+  white-space:pre-line;
+}
+@media (max-width:760px) {
+  .novabev-canvas {container-type:normal;display:flex;flex-direction:column;gap:8px;height:auto;padding:100px 20px 50px;}
+  .nv-project-title {position:static !important;width:100% !important;height:auto !important;font-size:30px;line-height:1.2;white-space:normal;order:-3;}
+  .nv-tags {position:static !important;width:100% !important;height:auto !important;gap:5px;margin:12px 0 30px;order:-2;}
+  .nv-tags .tag {height:24px;min-width:0;flex:1;font-size:10px;}
+  .nv-section {position:static !important;width:100% !important;height:auto !important;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;}
+  .nv-photo {position:relative !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:var(--nv-ratio,16/9);}
+  .nv-photo img {position:static;object-fit:cover;}
+  .nv-description {display:block;padding:18px 0 5px;}
+  .nv-info-label,.nv-info-copy {position:static !important;width:100% !important;height:auto !important;display:block;}
+  .nv-info-label {font:700 14px/1.3 'Instrument Sans',sans-serif;margin:26px 0 9px;}
+  .nv-info-copy {font:500 13px/1.5 'Instrument Sans',sans-serif;white-space:pre-line;}
+  .nv-description .nv-info-label:first-child {margin-top:0;}
+  .page-novabev .case-navigation {min-height:110px;padding:60px 20px 20px;}
+}

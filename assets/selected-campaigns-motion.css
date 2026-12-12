@@ -1,0 +1,288 @@
+/* Selected Campaigns & Motion — geometry follows the supplied Figma page.
+   The shared styles.css and all existing case styles remain untouched. */
+.selected-campaigns-canvas {
+  position:relative;
+  width:100%;
+  max-width:1920px;
+  margin-inline:auto;
+  aspect-ratio:1920 / 13626;
+  container-type:inline-size;
+  background:#fff;
+}
+
+.sc-intro h1 {
+  position:absolute;
+  left:3.958333333cqw;
+  top:7.34375cqw;
+  margin:0;
+  color:#000;
+  font:700 2.5cqw/2.5cqw 'Funnel Sans',sans-serif;
+  white-space:nowrap;
+}
+.sc-intro h1 .sc-ampersand {font-family:'Inter',sans-serif;}
+.sc-intro p {
+  position:absolute;
+  left:3.958333333cqw;
+  top:10.885416667cqw;
+  width:92.083333333cqw;
+  margin:0;
+  color:#757575;
+  font:500 .677083333cqw/1.015625cqw 'Instrument Sans',sans-serif;
+}
+
+.sc-copy {
+  position:absolute;
+  left:3.958333333cqw;
+  width:45.78125cqw;
+  height:var(--sc-copy-height);
+}
+.sc-copy-day {top:17.135416667cqw;--sc-copy-height:13.958333333cqw;--sc-tags-top:12.65625cqw;}
+.sc-copy-beltelecom {top:169.322916667cqw;--sc-copy-height:12.916666667cqw;--sc-tags-top:11.614583333cqw;}
+.sc-copy-frutokids {top:340.572916667cqw;--sc-copy-height:13.958333333cqw;--sc-tags-top:12.65625cqw;}
+.sc-copy-sveza {top:470.260416667cqw;--sc-copy-height:10.520833333cqw;--sc-tags-top:9.21875cqw;}
+.sc-copy-top {top:514.375cqw;--sc-copy-height:12.916666667cqw;--sc-tags-top:11.614583333cqw;}
+.sc-copy-alta-roma {top:639.166666667cqw;--sc-copy-height:12.916666667cqw;--sc-tags-top:11.614583333cqw;}
+.sc-project-title {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  margin:0;
+  color:#000;
+  font:700 2.5cqw/2.5cqw 'Funnel Sans',sans-serif;
+}
+.sc-description {
+  position:absolute;
+  top:3.541666667cqw;
+  left:0;
+  width:100%;
+  color:#757575;
+  font:500 .677083333cqw/1.015625cqw 'Instrument Sans',sans-serif;
+}
+.sc-description p {margin:0;}
+.sc-description p + p {margin-top:.364583333cqw;}
+.sc-tags {
+  position:absolute;
+  top:var(--sc-tags-top);
+  left:0;
+  display:flex;
+  align-items:center;
+  gap:.416666667cqw;
+  height:1.302083333cqw;
+}
+.sc-tags span {
+  display:flex;
+  flex:0 0 7.291666667cqw;
+  align-items:center;
+  justify-content:center;
+  width:7.291666667cqw;
+  height:1.302083333cqw;
+  border:1px solid #aaa;
+  border-radius:999px;
+  color:#aaa;
+  font:500 .572916667cqw/1 'Instrument Sans',sans-serif;
+  white-space:nowrap;
+}
+
+.sc-media-row {
+  position:absolute;
+  left:3.958333333cqw;
+  width:92.083333333cqw;
+  display:grid;
+  gap:.416666667cqw;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:#fff;
+}
+.sc-row-full {grid-template-columns:minmax(0,1fr);}
+.sc-row-two {grid-template-columns:repeat(2,minmax(0,1fr));height:25.78125cqw;}
+.sc-video-one {top:33.697916667cqw;height:51.822916667cqw;}
+.sc-day-grid-1 {top:85.9375cqw;}
+.sc-day-grid-2 {top:112.135416667cqw;}
+.sc-day-grid-3 {top:138.333333333cqw;}
+.sc-beltelecom-visual {top:184.84375cqw;height:46.041666667cqw;}
+.sc-beltelecom-billboard {top:231.302083333cqw;height:51.822916667cqw;}
+.sc-beltelecom-video {top:283.541666667cqw;height:51.822916667cqw;}
+.sc-frutokids-banner-1 {top:357.135416667cqw;height:27.552083333cqw;}
+.sc-frutokids-banner-2 {top:385.260416667cqw;height:27.552083333cqw;}
+.sc-frutokids-laptop {top:413.229166667cqw;height:51.822916667cqw;}
+.sc-sveza-videos {top:483.385416667cqw;}
+.sc-top-video-1 {top:529.895833333cqw;height:51.822916667cqw;}
+.sc-top-video-2 {top:582.135416667cqw;height:51.822916667cqw;}
+
+.sc-video-frame,
+.sc-image-frame {
+  position:relative;
+  display:block;
+  min-width:0;
+  min-height:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:#e9e9e9;
+}
+.sc-video-frame video,
+.sc-image-frame img,
+.sc-media-row > img {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+}
+.sc-play {
+  position:absolute;
+  z-index:3;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  width:70px;
+  height:70px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.94);
+  color:#222;
+  cursor:pointer;
+  transition:background-color 220ms ease,opacity 220ms ease;
+}
+.sc-play:hover {background:#fff;}
+.sc-play svg {width:24px;height:24px;margin-left:3px;}
+.sc-play[hidden] {display:none !important;}
+
+.sc-alta-layout {
+  position:absolute;
+  left:3.958333333cqw;
+  top:654.6875cqw;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.416666667cqw;
+  width:92.083333333cqw;
+  height:55cqw;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  isolation:isolate;
+}
+.sc-alta-video {aspect-ratio:5 / 6;}
+.sc-alta-images {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:.416666667cqw;
+  min-width:0;
+  min-height:0;
+}
+
+@media (max-width:760px) {
+  .selected-campaigns-canvas {
+    container-type:normal;
+    aspect-ratio:auto;
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:none;
+    height:auto;
+    padding:100px 20px 30px;
+  }
+  .sc-intro {
+    position:relative;
+    inset:auto;
+    height:auto;
+    margin:0 0 34px;
+  }
+  .sc-intro h1 {
+    position:static;
+    width:100%;
+    font:700 clamp(30px,8vw,40px)/1.15 'Funnel Sans',sans-serif;
+    white-space:normal;
+  }
+  .sc-intro p {
+    position:static;
+    width:100%;
+    margin-top:12px;
+    font:500 13px/1.5 'Instrument Sans',sans-serif;
+  }
+  .sc-copy {
+    position:relative;
+    top:auto;
+    left:auto;
+    width:100%;
+    height:auto;
+    margin:0 0 24px;
+  }
+  .sc-project-title {
+    position:static;
+    width:100%;
+    font:700 clamp(30px,8vw,40px)/1.15 'Funnel Sans',sans-serif;
+  }
+  .sc-description {
+    position:static;
+    width:100%;
+    margin-top:14px;
+    font:500 13px/1.5 'Instrument Sans',sans-serif;
+  }
+  .sc-description p + p {margin-top:8px;}
+  .sc-tags {
+    position:static;
+    height:auto;
+    flex-wrap:wrap;
+    gap:5px;
+    margin-top:14px;
+  }
+  .sc-tags span {
+    flex:0 0 auto;
+    width:auto;
+    height:24px;
+    padding:0 12px;
+    font:500 10px/1 'Instrument Sans',sans-serif;
+  }
+  .sc-media-row {
+    position:relative;
+    top:auto;
+    left:auto;
+    width:100%;
+    height:auto;
+    gap:4px;
+    margin:0 0 4px;
+    overflow:hidden;
+  }
+  .sc-row-full {aspect-ratio:var(--sc-mobile-ratio,16 / 9);}
+  .sc-row-two {grid-template-columns:1fr;}
+  .sc-row-two > .sc-video-frame {height:auto;aspect-ratio:16 / 9;}
+  .sc-play {width:56px;height:56px;}
+  .sc-play svg {width:20px;height:20px;}
+  .sc-alta-layout {
+    position:relative;
+    top:auto;
+    left:auto;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    width:100%;
+    height:auto;
+    margin:0 0 4px;
+    overflow:visible;
+  }
+  .sc-alta-video {width:100%;height:auto;aspect-ratio:5 / 6;}
+  .sc-alta-images {
+    width:100%;
+    height:auto;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto;
+    gap:4px;
+  }
+  .sc-alta-images .sc-image-frame {height:auto;aspect-ratio:5 / 6;}
+}
+
+.sc-beltelecom-visual {--sc-mobile-ratio:2 / 1;}
+.sc-frutokids-banner-1,
+.sc-frutokids-banner-2 {--sc-mobile-ratio:1768 / 529;}

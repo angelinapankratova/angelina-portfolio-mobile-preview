@@ -1,0 +1,174 @@
+/* App Promo Videos — Figma 1920×2921. All values are derived from supplied case frames.
+   This stylesheet is scoped to the new case; other pages and shared styles are untouched. */
+.app-promo-canvas {
+  position:relative;
+  width:100%;
+  max-width:1920px;
+  margin-inline:auto;
+  aspect-ratio:1920 / 2781;
+  container-type:inline-size;
+  background:#fff;
+}
+.ap-intro h1 {
+  position:absolute;
+  left:3.958333333cqw;
+  top:7.34375cqw;
+  margin:0;
+  color:#000;
+  font:700 2.5cqw/1.25 'Funnel Sans',sans-serif;
+  white-space:nowrap;
+}
+.ap-tags {
+  position:absolute;
+  left:3.958333333cqw;
+  top:11.71875cqw;
+  display:flex;
+  align-items:center;
+  gap:.416666667cqw;
+}
+.ap-tags span {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:7.291666667cqw;
+  height:1.302083333cqw;
+  border:1px solid #aaa;
+  border-radius:999px;
+  color:#aaa;
+  font:500 .572916667cqw/1 'Instrument Sans',sans-serif;
+  white-space:nowrap;
+}
+.ap-description {
+  position:absolute;
+  left:3.958333333cqw;
+  top:15.625cqw;
+  width:45.78125cqw;
+  color:#757575;
+  font:500 .677083333cqw/1.015625cqw 'Instrument Sans',sans-serif;
+}
+.ap-description p {margin:0;}
+.ap-description p+p {margin-top:.364583333cqw;}
+.ap-gallery {
+  position:absolute;
+  left:0;
+  top:20.052083333cqw;
+  width:100%;
+  height:124.791666667cqw;
+  background:#fff;
+}
+.ap-video-frame {
+  position:absolute;
+  width:22.708333333cqw;
+  height:40.364583333cqw;
+  margin:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:#fff;
+}
+.ap-video-frame video {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+}
+.ap-video-01,.ap-video-05 {left:3.958333333cqw;}
+.ap-video-02,.ap-video-06 {left:27.083333333cqw;}
+.ap-video-03,.ap-video-07 {left:50.208333333cqw;}
+.ap-video-04,.ap-video-08 {left:73.333333333cqw;}
+.ap-video-01,.ap-video-02,.ap-video-03,.ap-video-04 {top:5.208333333cqw;}
+.ap-video-05,.ap-video-06,.ap-video-07,.ap-video-08 {top:45.989583333cqw;}
+.ap-video-09,.ap-video-10,.ap-video-11 {
+  top:86.770833333cqw;
+  width:30.416666667cqw;
+  height:38.020833333cqw;
+}
+.ap-video-09 {left:3.958333333cqw;}
+.ap-video-10 {left:34.791666667cqw;}
+.ap-video-11 {left:65.625cqw;}
+.ap-play {
+  position:absolute;
+  z-index:3;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  width:70px;
+  height:70px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.94);
+  color:#222;
+  cursor:pointer;
+  transition:background-color 220ms ease,opacity 220ms ease;
+}
+.ap-play:hover {background:#fff;}
+.ap-play svg {width:24px;height:24px;margin-left:3px;}
+.ap-play[hidden] {display:none!important;}
+
+@media (max-width:760px) {
+  .app-promo-canvas {
+    container-type:normal;
+    aspect-ratio:auto;
+    width:100%;
+    max-width:none;
+    display:flex;
+    flex-direction:column;
+    height:auto;
+    padding:100px 20px 30px;
+  }
+  .ap-intro {position:relative;margin:0 0 32px;}
+  .ap-intro h1 {
+    position:static;
+    width:100%;
+    font:700 clamp(30px,8vw,40px)/1.15 'Funnel Sans',sans-serif;
+    white-space:normal;
+  }
+  .ap-tags {
+    position:static;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:16px 0 24px;
+  }
+  .ap-tags span {
+    width:auto;
+    height:25px;
+    min-width:90px;
+    padding:0 12px;
+    font:500 11px/1 'Instrument Sans',sans-serif;
+  }
+  .ap-description {
+    position:static;
+    width:100%;
+    max-width:620px;
+    font:500 13px/1.5 'Instrument Sans',sans-serif;
+  }
+  .ap-description p+p {margin-top:12px;}
+  .ap-gallery {
+    position:relative;
+    top:auto;
+    left:auto;
+    width:100%;
+    height:auto;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .ap-gallery .ap-video-frame {
+    position:relative;
+    left:auto;
+    top:auto;
+    width:100%;
+    height:auto;
+    aspect-ratio:436 / 775;
+  }
+  .ap-gallery .ap-wide {aspect-ratio:584 / 730;}
+  .page-app-promo .case-navigation {min-height:110px;padding:60px 20px 20px;}
+}
+@media (max-width:480px) {
+  .ap-gallery {grid-template-columns:minmax(0,1fr);}
+  .ap-gallery .ap-video-frame {max-width:436px;margin-inline:auto;}
+  .ap-play {width:58px;height:58px;}
+}

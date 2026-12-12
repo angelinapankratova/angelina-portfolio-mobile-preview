@@ -1,0 +1,339 @@
+/* Angelina Pankratova Portfolio — sourced from Portfolio(1).fig, exported 26 Nov 2026.
+   Desktop composition: 1920px; content margins 76px.
+   Do not change these design tokens without updating the Figma source. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Funnel+Sans:wght@400;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@700&display=swap');
+
+:root {
+  --ink: #333333;
+  --black: #000000;
+  --body-ink: #757575;
+  --accent: #d42121;
+  --line: #eeeeee;
+  --placeholder: #e9e9e9;
+  --gutter: clamp(28px, 3.958333vw, 76px);
+  --transition-reveal: 950ms cubic-bezier(.22, 1, .36, 1);
+  --transition-hover: 240ms cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+body { margin: 0; min-width: 320px; background: #fff; color: var(--black); font-family: 'Instrument Sans', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+img,video,iframe { display:block; max-width:100%; }
+a { text-decoration:none; color:inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+figure,h1,h2,h3,p { margin:0; }
+#about,#projects,#projects-2,#projects-others,#contact { scroll-margin-top: 60px; }
+
+/* 01 HEADER — fixed 40px as in Figma; very subtle shadow on first scroll. */
+.site-header {
+  position: fixed; top:0; left:0; right:0; height:40px; z-index:1000;
+  background:rgba(255,255,255,0.98);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 0 0 rgba(0,0,0,0);
+  transition:box-shadow 280ms ease, background-color 280ms ease;
+}
+.site-header.is-scrolled { box-shadow:0 1px 5px rgba(0,0,0,.045); background-color:rgba(255,255,255,.98); }
+.header-inner { height:100%; display:flex; align-items:center; justify-content:space-between; padding-inline:var(--gutter); position:relative; }
+.brand { font-family:'Archivo Black', Arial Black, sans-serif; font-weight:400; font-size:18px; line-height:20px; letter-spacing:0; white-space:nowrap; }
+.main-nav { display:flex; gap:31px; align-items:center; position:absolute; left:52.1%; top:50%; transform:translate(-50%,-50%); }
+.main-nav a, .case-home { font:500 11px/20px 'Instrument Sans',sans-serif; white-space:nowrap; transition:opacity 160ms; }
+.main-nav a:hover, .case-home:hover, .header-social a:hover { opacity:.56; }
+.header-social { display:flex; gap:8px; align-items:center; justify-content:flex-end; width:35px; height:14px; }
+.header-social a { display:block; flex:none; line-height:0; transition:opacity 160ms; }
+.header-social img { display:block; object-fit:contain; }
+.case-header-inner { justify-content:flex-start; }
+
+/* 02 HERO — headline + red dot over i reproduce the Figma type composition. */
+.hero { height:clamp(510px,36.25vw,696px); position:relative; overflow:hidden; }
+.hero-scroll-content { position:absolute; inset:0; will-change:opacity,transform; }
+.hero-title { position:absolute; top:clamp(144px,10.3125vw,198px); left:var(--gutter); display:flex; flex-direction:column; align-items:flex-start; color:var(--ink); font:700 clamp(102px,7.8125vw,150px)/1 'Instrument Sans',sans-serif; letter-spacing:0; white-space:nowrap; }
+.hero-first-line { display:block; position:relative; }
+.hero-second-line { display:block; }
+.dot { color:var(--accent); }
+/* Color only the dot of the real letter "i" (the shape of the glyph stays
+   untouched). The exact color boundary is calculated inside the empty gap
+   between the dot and the stem, using the currently rendered font. This is
+   remeasured after web fonts load and whenever the font size changes. */
+.hero-i .reveal-letter {
+  background-image:linear-gradient(to bottom,
+    var(--accent) 0 var(--i-dot-stop, 30%),
+    var(--ink) var(--i-dot-stop, 30%) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+.skill-lines { position:absolute; inset:0; pointer-events:none; }
+.skill-line { position:absolute; display:flex; gap:8px; align-items:center; white-space:nowrap; }
+.skill-line-one { left:57.9167%; top:57.7586%; }
+.skill-line-two { left:69.3229%; top:64.6552%; }
+.skill-line-three { left:65.5729%; top:71.5517%; }
+.skill-pill { border:1px solid var(--ink); border-radius:999px; display:inline-flex; justify-content:center; align-items:center; height:clamp(29px,2.08333vw,40px); padding:0 clamp(12px,.9375vw,18px); color:var(--ink); font:500 clamp(11px,.83333vw,16px)/1 'Instrument Sans',sans-serif; }
+/* Hero: each original letter fades in separately, without changing its size. */
+.js-motion .letter-animate .reveal-letter { opacity:0; }
+.letter-animate .reveal-letter { transition:opacity 520ms ease; }
+.js-motion .letter-animate .reveal-letter.is-visible { opacity:1; }
+/* The red i dot now appears together with its own letter, not as a separate layer. */
+/* Skill labels begin AFTER the lettering and arrive in a randomized order. */
+.js-motion .skill-pill { opacity:0; transform:translateY(10px); }
+.skill-pill { transition:opacity 610ms cubic-bezier(.22,1,.36,1),transform 610ms cubic-bezier(.22,1,.36,1); }
+.js-motion .skill-pill.is-visible { opacity:1;transform:none; }
+/* A brief pre-load fallback is handled by the script even on slower connections. */
+/* 03 ABOUT — immediately visible, no reveal / typing animation (per brief). */
+.home-about { position:relative; min-height:clamp(208px,13.1771vw,253px); }
+.about-inner { position:relative; width:100%; padding-top:30px; padding-inline:var(--gutter); display:grid; grid-template-columns: min(15.4167vw,296px) minmax(0,675px); }
+.about-years { font:700 14px/1 'Instrument Sans',sans-serif; white-space:nowrap; min-height:16px; }
+.about-description { font:500 13px/19.5px 'Instrument Sans',sans-serif; color:var(--body-ink); max-width:675px; min-height:73px; }
+/* About typography stays exactly as in Figma. Home-only delayed reveal
+   is declared in home-motion.css so the base page keeps its original geometry. */
+
+/* 04 TWO FEATURED PROJECTS — Figma y949 and y2024, image at x668 y+50. */
+.featured-project { position:relative; height:clamp(752px,55.9896vw,1075px); overflow:clip; isolation:isolate; }
+.section-kicker { position:absolute; left:var(--gutter); top:clamp(30px,2.60416vw,50px); font:700 14px/17px 'Funnel Sans',sans-serif; }
+.featured-visual { position:absolute; top:clamp(34px,2.60416vw,50px); right:var(--gutter); width:61.25%; aspect-ratio:1176 / 975; border-radius:8px; overflow:hidden; clip-path:inset(0 round 8px); }
+.project-visual { display:block; position:relative; background:var(--placeholder); cursor:pointer; isolation:isolate; }
+.featured-visual.project-visual { position:absolute; }
+.project-visual img { width:100%; height:100%; object-fit:cover; }
+.featured-copy { position:absolute; left:var(--gutter); top:70.14%; width:22.708333%; }
+.featured-copy h3 { font:700 14px/18px 'Funnel Sans',sans-serif; }
+.featured-copy h3 a:hover, .grid-meta h3 a:hover { opacity:.55; }
+.tag-row { display:flex; gap:8px; align-items:center; }
+.featured-copy .tag-row { margin-top:24px; }
+.tag { display:inline-flex; align-items:center; justify-content:center; color:#aaa; border:1px solid #aaa; border-radius:100px; height:25px; padding:0 15px; font:500 12px/1 'Instrument Sans',sans-serif; white-space:nowrap; }
+.featured-copy .tag { flex:1; padding:0 5px; }
+.featured-copy p { margin-top:24px; font:400 13px/19.5px 'Instrument Sans',sans-serif; color:var(--body-ink); }
+.hover-view { position:absolute; inset:0; margin:auto; transform:none; width:100px; height:25px; border-radius:100px; background:#fff; color:#000; display:inline-flex; align-items:center; justify-content:center; gap:0; font:500 11px/19.5px 'Instrument Sans',sans-serif; box-shadow:none; opacity:0; pointer-events:none; transition:opacity var(--transition-hover),transform var(--transition-hover); }
+.project-visual:hover .hover-view,.project-visual:focus-visible .hover-view { opacity:1; transform:none; }
+/* The image fades, not the entire clickable card (which caused visual overlap). */
+.js-motion .visual-scroll img { opacity:var(--visual-opacity,.30); }
+.js-motion .visual-scroll.is-placeholder { opacity:var(--visual-opacity,.30); }
+.visual-scroll img { will-change:opacity; }
+.visual-scroll.is-placeholder { will-change:opacity; }
+
+/* 05 'PROJECTS OTHERS' — widths/gaps follow four Figma rows (732 / 1028 / 8). */
+.other-projects { padding:clamp(34px,2.60416vw,50px) var(--gutter) clamp(65px,5.2083vw,100px); }
+.other-projects-inner { display:grid; gap:8px; }
+.other-row { display:grid; gap:8px; isolation:isolate; }
+.other-row-small-large { grid-template-columns:minmax(0,732fr) minmax(0,1028fr); }
+.other-row-large-small { grid-template-columns:minmax(0,1028fr) minmax(0,732fr); }
+.grid-project { min-width:0; }
+.grid-meta { min-height:28px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding-inline:10px; font:500 11px/20px 'Instrument Sans',sans-serif; }
+.grid-meta h3 { font:700 14px/18px 'Funnel Sans',sans-serif; flex-shrink:0; }
+.grid-meta h3 .sc-ampersand { font:inherit; font-family:'Inter',sans-serif; color:inherit; white-space:inherit; overflow:visible; text-overflow:clip; }
+.grid-meta span { color:#a9a9a9; font:500 11px/20px 'Instrument Sans',sans-serif; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.grid-media { border-radius:8px; overflow:hidden; clip-path:inset(0 round 8px); aspect-ratio:unset; height:clamp(458px,35.052vw,673px); }
+
+/* 06 CONTACT — y6077 top; red period from Figma. */
+.contact-headline { height:clamp(220px,15.625vw,300px); padding:clamp(34px,2.60416vw,50px) var(--gutter) 0; }
+.contact-title { white-space:nowrap; color:var(--ink); font:700 clamp(84px,7.8125vw,150px)/1 'Instrument Sans',sans-serif; }
+.site-footer { height:284px; min-height:284px; padding:50px var(--gutter) 0; }
+.footer-inner { position:relative; display:flex; gap:10px; }
+.footer-info { width:288px; display:flex; flex-direction:column; align-items:flex-start; }
+.footer-social-links { width:140px; display:flex; flex-direction:column; align-items:flex-start; }
+.footer-inner h3 { font:700 14px/18px 'Funnel Sans',sans-serif; margin-bottom:24px; }
+.footer-inner a:not(.back-top) { color:#757575; font:500 13px/24px 'Instrument Sans',sans-serif; }
+.footer-inner a:hover { opacity:.6; }
+.back-top { position:absolute; right:0; top:114px; font:500 13px/19.5px 'Instrument Sans',sans-serif; width:102px; height:20px; letter-spacing:0; white-space:pre; color:#000; }
+
+/* 07 CASE PAGE — the same typography, margins and image geometry as the Figma case. */
+.case-hero { height:clamp(800px,72.60416vw,1394px); position:relative; overflow:hidden; isolation:isolate; }
+.case-title-block { position:absolute; left:var(--gutter); top:clamp(100px,7.2917vw,140px); width:calc(100% - 2 * var(--gutter)); }
+.case-title-block h1 { font:700 48px/60px 'Funnel Sans',sans-serif; }
+.case-title-block .tag-row { margin-top:24px; }
+.case-title-block .tag { min-width:140px; }
+.main-video-frame { position:absolute; left:var(--gutter); top:clamp(222px,15.5729vw,299px); width:calc(100% - 2 * var(--gutter)); aspect-ratio:1768 / 995; overflow:hidden; isolation:isolate; background:var(--placeholder); }
+/* Main CHUH video. It is a REAL in-page HTML5 player, not an external iframe.
+   Its dimensions are strictly those of the 1768×995 Figma frame. */
+.main-video-frame { height:auto; max-height:none; }
+.main-film-video {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  min-width:0; min-height:0; max-width:none; max-height:none;
+  object-fit:cover; background:#111;
+}
+.main-film-play {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:3;
+  display:grid; place-items:center; width:70px; height:70px;
+  border:0; border-radius:50%; background:rgba(255,255,255,.94);
+  color:#222; cursor:pointer;
+  transition:background-color 220ms ease, opacity 220ms ease;
+}
+.main-film-play svg {width:24px;height:24px;margin-left:3px;}
+.main-film-play:hover {background:#fff;}
+.main-film-play[hidden] {display:none !important;}
+
+.case-description { position:relative;z-index:2;width:100%;min-height:255px;padding:0 var(--gutter);background:#fff;isolation:isolate; }
+.case-info-row { display:grid; grid-template-columns:140px minmax(0,878px); column-gap:158px; padding-top:12px; min-height:63px; }
+.case-info-row.solution-row { min-height:129px; }
+.case-info-row h2 { font:700 14px/17px 'Instrument Sans',sans-serif; }
+.case-info-row p { color:var(--body-ink); font:500 13px/19.5px 'Instrument Sans',sans-serif; }
+.case-info-paragraphs p + p { margin-top:10px; }
+.case-gallery { padding:100px var(--gutter) 0; display:grid; gap:8px; }
+.media-row { display:grid;gap:8px;width:100%;height:auto;min-width:0;min-height:0;overflow:hidden;isolation:isolate;align-items:stretch; }
+.media-row-small-large { grid-template-columns:minmax(0,732fr) minmax(0,1028fr); aspect-ratio:1768 / 578; }
+.media-row-large-small { grid-template-columns:minmax(0,1028fr) minmax(0,732fr); aspect-ratio:1768 / 578; }
+.media-row-half { grid-template-columns:repeat(2,minmax(0,1fr)); aspect-ratio:1768 / 495; }
+.media-row-full { grid-template-columns:1fr; aspect-ratio:1768 / 995; }
+.gallery-media { display:block;position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;isolation:isolate;background:var(--placeholder); }
+.gallery-media img, .gallery-media video { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;display:block; }
+.loop-video { background:var(--placeholder); }
+.case-navigation { min-height:140px; padding:100px var(--gutter) 20px; display:flex;justify-content:space-between;align-items:flex-start; }
+.case-navigation a { font:500 13px/20px 'Instrument Sans',sans-serif; transition:opacity 180ms; }
+.case-navigation a:hover { opacity:.55; }
+
+/* One coherent viewport reveal used across both pages. */
+.reveal { transition:opacity var(--transition-reveal),transform var(--transition-reveal); }
+.js-motion .reveal:not(.is-visible) { opacity:0; transform:translateY(16px); }
+.js-motion .reveal.is-visible { opacity:1; transform:translateY(0); }
+.upcoming-toast { position:fixed; z-index:1300; bottom:24px; left:50%; transform:translate(-50%,20px); padding:12px 20px; border:1px solid var(--line);border-radius:100px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.09);font:500 13px/1.4 'Instrument Sans',sans-serif;opacity:0;pointer-events:none; transition:opacity 250ms,transform 250ms; white-space:nowrap;max-width:calc(100vw - 30px); }
+.upcoming-toast.is-visible { opacity:1; transform:translate(-50%,0); }
+
+/* A single Figma desktop design is fluid across laptop widths; mobile refinement is future work. */
+@media (max-width:1500px) {
+ .featured-copy { top:70.14%; }
+ .grid-meta span { font-size:10px; }
+ .case-info-row { column-gap:clamp(55px,8.229vw,158px); }
+ .case-info-row p { max-width:878px; }
+}
+@media (max-width:1080px) {
+ .hero-title { font-size:clamp(65px,7.8125vw,105px); }
+ .skill-pill { font-size:11px; height:29px; padding-inline:10px; }
+ .skill-line { gap:5px; }
+
+ .featured-copy { top:64%; }
+ .featured-copy .tag-row { margin-top:12px;gap:3px; }
+ .featured-copy .tag { font-size:10px;padding-inline:2px; }
+ .featured-copy p { margin-top:12px;font-size:12px;line-height:1.5; }
+ .grid-meta { padding-inline:4px;gap:4px; }
+ .grid-meta span { max-width:55%; }
+ .case-info-row { grid-template-columns:135px minmax(0,1fr);column-gap:40px; }
+ .case-description { min-height:300px; }
+}
+@media (max-width:760px) {
+ :root { --gutter:20px; }
+ .site-header { height:48px; }
+ .brand { font-size:16px; }
+ .main-nav { position:static;transform:none;gap:12px;margin-left:auto; }
+ .main-nav a { font-size:10px; }
+ .header-social { display:none; }
+ .hero { height:620px; }
+ .hero-title { top:130px;font-size:clamp(46px,9.6vw,73px); }
+
+ .skill-line-one { left:var(--gutter);top:340px; }
+ .skill-line-two { left:var(--gutter);top:378px; }
+ .skill-line-three { left:var(--gutter);top:416px; }
+ .skill-pill { padding-inline:10px; }
+ .home-about { min-height:300px; }
+ .about-inner { display:block; padding-top:20px; }
+ .about-years { margin-bottom:18px; }
+ .about-description { line-height:1.3;min-height:120px; }
+ .featured-project { height:auto;min-height:0;padding:50px var(--gutter) 70px;display:flex;flex-direction:column;gap:18px; }
+ .section-kicker { position:static;margin-bottom:15px; }
+ .featured-visual,.featured-visual.project-visual { position:static;width:100%;order:1;aspect-ratio: 1.2; }
+ .featured-copy { position:static;width:100%;order:2; }
+ .featured-copy .tag-row { margin-top:14px;justify-content:flex-start; }
+ .featured-copy .tag { flex:0;min-width:95px;padding-inline:9px; }
+ .featured-copy p { margin-top:16px;font-size:13px; }
+ .other-projects { padding-top:20px;padding-bottom:80px; }
+ .other-row { grid-template-columns:1fr;gap:20px; }
+ .other-projects-inner { gap:20px; }
+ .grid-media { height:auto;aspect-ratio:4/3; }
+ .grid-meta span { max-width:70%; }
+ .contact-headline {height:auto;padding-top:10px;padding-bottom:60px; }
+ .contact-title {font-size:clamp(34px,8vw,62px);white-space:normal; }
+ .site-footer { height:auto; min-height:300px; padding-top:10px; padding-bottom:45px; }
+ .footer-inner { flex-wrap:wrap;gap:35px; }
+ .footer-info { width:100%; }
+ .footer-social-links { width:50%; }
+ .back-top { position:static;margin-left:auto;align-self:end; }
+ .case-hero { height:auto;padding:120px var(--gutter) 80px; }
+ .case-title-block { position:static;width:100%; }
+ .case-title-block h1 { font-size:40px;line-height:1.2; }
+ .case-title-block .tag-row { gap:5px; }
+ .case-title-block .tag { min-width:0;flex:1;font-size:10px;padding-inline:3px; }
+ .main-video-frame {position:static; width:100%;margin-top:42px; }
+ .case-description { padding-bottom:0; }
+ .case-info-row {grid-template-columns:1fr;min-height:0;gap:12px;margin-bottom:35px; }
+ .case-info-row p {font-size:13px;line-height:1.55; }
+ .case-gallery {padding-top:50px;gap:8px; }
+ .media-row {height:auto;aspect-ratio:auto;grid-template-columns:1fr; }
+ .gallery-media {aspect-ratio:16/9;}
+ .case-navigation { min-height:100px;padding-top:60px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ *,*::before,*::after {scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important;}
+ .js-motion .reveal:not(.is-visible),.js-motion .hero-enter,.js-motion .skill-pill {opacity:1;transform:none;}
+ .js-motion .visual-scroll img, .js-motion .visual-scroll.is-placeholder {opacity:1 !important;}
+}
+
+/* CHUH case: preserve exact gallery geometry throughout fade-in. */
+.js-motion .page-case .case-gallery .reveal:not(.is-visible) {transform:none;}
+.page-case .case-gallery .reveal.is-visible {transform:none;}
+
+/* v5: reverse-on-scroll reveal must never move project boxes into adjacent rows. */
+.js-motion .featured-project .featured-copy.reveal:not(.is-visible),
+.js-motion .case-description.reveal:not(.is-visible),
+.js-motion .case-gallery .reveal:not(.is-visible) {transform:none;}
+.js-motion .featured-project .featured-copy.reveal.is-visible,
+.js-motion .case-description.reveal.is-visible,
+.js-motion .case-gallery .reveal.is-visible {transform:none;}
+/* The native player stays confined to the exact 16:9 main-video frame. */
+.main-video-frame {aspect-ratio:1768 / 995;}
+/* Video controls cannot influence surrounding frame size or text position. */
+.case-description {clear:both;}
+/* In the 1920px design the featured card must never overlap the next section. */
+.featured-visual, .grid-media {contain:paint;}
+
+/* v6 — pixel-grounded final rules from Portfolio(1).fig */
+/* Scrolling behavior affects opacity only; it never changes positioning, font styles or size. */
+.scroll-fade { opacity:var(--scroll-opacity,1); transition:opacity 130ms linear; }
+/* Dynamic alpha belongs to section-level wrapper: never fade the corners separately. */
+.js-motion .visual-scroll img,
+.js-motion .visual-scroll.is-placeholder { opacity:1 !important; }
+/* On hover the original Figma 100×25 button stays centered within the entire image. */
+.project-visual .hover-view { left:0;right:0;top:0;bottom:0;margin:auto; }
+/* Footer link: Figma's shared Txt style, Instrument Sans Medium 13px/19.5px, 102 × 20px. */
+.back-top { font-family:'Instrument Sans',sans-serif; font-weight:500; font-size:13px; line-height:19.5px; width:102px; height:20px; letter-spacing:0; color:#000; }
+/* 8px Figma rounding — guaranteed image clipping even during scroll fade on GPU. */
+.featured-visual, .grid-media { -webkit-mask-image:-webkit-radial-gradient(white,black); }
+/* Case hero must never overlap description and controls must stay accessible. */
+.main-film-video { z-index:1; }
+.main-video-frame { contain:layout paint; }
+.case-description { isolation:isolate; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade {opacity:1 !important;transition:none !important;}
+}
+
+/* v7 — above 1920px, keep the 1920px Figma composition centered, never stretched.
+   At 2560px this creates exactly 320px of white space on each side.
+   Fixed-position header is constrained to the same 1920px container. */
+body > main,
+body > .site-footer,
+body > .case-navigation {
+  width:100%;
+  max-width:1920px;
+  margin-inline:auto;
+}
+.site-header {
+  width:100%;
+  max-width:1920px;
+  margin-inline:auto;
+}
+.site-header .header-inner {
+  width:100%;
+  max-width:1920px;
+  margin-inline:auto;
+}
+
+/* v10: the CHUH project header follows the home header on wide monitors.
+   Only the white header/shadow spans the viewport; HOME stays aligned to
+   the centered 1920px Figma composition with its original 76px gutter. */
+.page-case .site-header {
+  width:100%;
+  max-width:none;
+}
+.page-case .site-header .header-inner {
+  width:100%;
+  max-width:1920px;
+  margin-inline:auto;
+}

@@ -1,0 +1,69 @@
+{
+  "fonts": [
+    {
+      "family": "Archivo Black",
+      "weight": 400,
+      "alias": "Angelina Mobile Archivo",
+      "stem": "archivo-black-400",
+      "url": "https://fonts.gstatic.com/s/archivoblack/v23/HTxqL289NzCGg4MzN6KJ7eW6OYs.ttf",
+      "file": "archivo-black-400.woff2",
+      "size_bytes": 30144,
+      "source_bytes": 87996,
+      "glyphs": 425,
+      "sha256": "c599d2a89dd110868d03efcdaadf1803e01236110ee4a1ed0113938797b8e54a"
+    },
+    {
+      "family": "Funnel Sans",
+      "weight": 700,
+      "alias": "Angelina Mobile Funnel",
+      "stem": "funnel-sans-700",
+      "url": "https://fonts.gstatic.com/s/funnelsans/v3/OpNfno8Dg9bX6Bsp3Wq69RB-VukSVv3aISFAcn6Efg.ttf",
+      "file": "funnel-sans-700.woff2",
+      "size_bytes": 13848,
+      "source_bytes": 32892,
+      "glyphs": 370,
+      "sha256": "bf63f78ad664a484d85320c06632eebca6a7e0c6189076093407523e5de03016"
+    },
+    {
+      "family": "Instrument Sans",
+      "weight": 500,
+      "alias": "Angelina Mobile Instrument",
+      "stem": "instrument-sans-500",
+      "url": "https://fonts.gstatic.com/s/instrumentsans/v4/pximypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr-yp2JGEJOH9npST3-Qf1.ttf",
+      "file": "instrument-sans-500.woff2",
+      "size_bytes": 21436,
+      "source_bytes": 48732,
+      "glyphs": 375,
+      "sha256": "e9f0c68d7921fcb4be054adead7f24ff66e52c305b4bb615945983b12872e843"
+    },
+    {
+      "family": "Instrument Sans",
+      "weight": 700,
+      "alias": "Angelina Mobile Instrument",
+      "stem": "instrument-sans-700",
+      "url": "https://fonts.gstatic.com/s/instrumentsans/v4/pximypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr-yp2JGEJOH9npSQi_gf1.ttf",
+      "file": "instrument-sans-700.woff2",
+      "size_bytes": 21056,
+      "source_bytes": 48552,
+      "glyphs": 375,
+      "sha256": "5ac6f18a27af0bdd68a40f20b8197b9a8926e19853d982a55aaef062c3ae140d"
+    }
+  ],
+  "licenses": [
+    {
+      "font": "Archivo",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/OFL.txt",
+      "bytes": 4492
+    },
+    {
+      "font": "Funnel",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/funnelsans/OFL.txt",
+      "bytes": 4382
+    },
+    {
+      "font": "Instrument",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans/OFL.txt",
+      "bytes": 4403
+    }
+  ]
+}
