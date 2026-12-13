@@ -256,14 +256,14 @@
     object-fit: cover;
     border-radius: 0 !important;
   }
-  /* Figma Imgs 2: preserve the original 1920 × 1080 asset and apply its exact image transform. */
-  .page-chuh .gallery-media[data-figma-frame="Imgs 1"] img {
-    object-fit: cover;
-  }
-  .page-chuh .gallery-media[data-figma-frame="Imgs 2"] img {
-    inset: -3.807% auto auto -20.206%;
-    width: 146.69%;
-    height: 104.50%;
+  /* Figma image transforms are baked into the 4× lossless mobile frame assets. */
+  .page-chuh .gallery-media[data-figma-frame="Imgs 1"] img,
+  .page-chuh .gallery-media[data-figma-frame="Imgs 2"] img,
+  .page-chuh .gallery-media[data-figma-frame="Img 3D 01"] img,
+  .page-chuh .gallery-media[data-figma-frame="Img 3D 02"] img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: fill;
   }
 
