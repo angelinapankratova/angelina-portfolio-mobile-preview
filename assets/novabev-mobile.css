@@ -1,5 +1,5 @@
 /*
- * NOVABEV Group — mobile case v1.3.9.9
+ * NOVABEV Group — mobile case v1.4.0
  * Built from the 390 px "2 NOVABEV Group Mobile" frame in Cases.fig.
  * Desktop canvas and desktop CSS are preserved and remain visible above 760 px.
  */
@@ -108,7 +108,7 @@
     font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
     font-size: 11px;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 19.5px;
     letter-spacing: 0;
     white-space: nowrap;
   }
@@ -131,9 +131,13 @@
     width: 100%;
     height: 100%;
     max-width: none;
-    object-fit: cover;
+    object-fit: fill;
     border: 0;
     border-radius: 0 !important;
+  }
+  /* These three Figma frames use imageScaleMode: FILL; all other mobile image frames use STRETCH. */
+  .page-novabev .nv-mobile-image[data-image-fill="cover"] img {
+    object-fit: cover;
   }
 
   .page-novabev .nv-mobile-hero-images {

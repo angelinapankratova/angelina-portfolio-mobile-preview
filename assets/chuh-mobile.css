@@ -1,5 +1,5 @@
 /*
- * CHUH Matcha — mobile layout v1.3.9.9
+ * CHUH Matcha — mobile layout v1.4.0
  * All mobile measurements below are taken from Cases.fig (390 px artboard).
  * Desktop styles and desktop geometry are not changed by this file.
  */
@@ -114,7 +114,7 @@
     font-family: "Instrument Sans Mobile", "Instrument Sans", sans-serif;
     font-size: 11px;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 19.5px;
     letter-spacing: 0;
     white-space: nowrap;
   }
@@ -256,12 +256,12 @@
     object-fit: cover;
     border-radius: 0 !important;
   }
-  /* Figma's Img 2 image fill is centered inside its 358 × 283 frame. */
+  /* Figma Imgs 2 uses imageScaleMode: STRETCH across the full 358 × 283 frame. */
   .page-chuh .gallery-media[data-figma-frame="Imgs 2"] img {
-    inset: 3.64% auto auto 13.77%;
-    width: 68.17%;
-    height: 95.70%;
-    object-fit: cover;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
   }
 
   /* Figma Footer / Projects / Mobile: 390 × 170; no divider above the links. */
