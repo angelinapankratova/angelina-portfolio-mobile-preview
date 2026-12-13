@@ -1,4 +1,13 @@
-/* ANGELINA mobile case base — v1.5.1 */
+/* ANGELINA mobile case base — v1.5.2-preview-2 */
+/* Txt Plushki Mobile is specified for tags; its font file must be supplied separately. */
+@font-face {
+  font-family: "Txt Plushki Mobile";
+  src: url("./mobile/fonts/txt-plushki-mobile.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Instrument Sans Mobile";
   src: url("./mobile/fonts/instrument-sans-500.woff2") format("woff2");
@@ -208,6 +217,7 @@
     padding: 0;
   }
 
+  
   .mobile-case .mc-tag {
     display: flex;
     align-items: center;
@@ -220,16 +230,14 @@
     border-radius: 58px;
     background: transparent;
     color: #aaa;
-    font-family: "Instrument Sans Mobile", sans-serif;
-    font-synthesis: none;
-    font-weight: 500;
+    font-family: "Txt Plushki Mobile", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
     line-height: 19.5px;
+    font-synthesis: none;
     text-align: center;
     white-space: nowrap;
   }
-
-  .mobile-case .mc-tag--11 { font-size: 11px; }
-  .mobile-case .mc-tag--14 { font-size: 14px; }
 
   .mobile-case .mc-media {
     display: block;
@@ -268,7 +276,19 @@
     object-fit: cover;
   }
 
-  .mobile-case .mc-gif img {
+  /* Mobile animation frames must have no synthetic grey canvas or outline. */
+  .mobile-case .mc-gif,
+  .mobile-case .mc-gif::before,
+  .mobile-case .mc-gif::after,
+  .mobile-case .mc-gif .mc-gif-video {
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  .mobile-case .mc-gif .mc-gif-video {
     display: block;
     position: absolute;
     inset: 0;
@@ -276,8 +296,8 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    border: 0;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
   }
 
   .mobile-case .mc-video .main-film-play {

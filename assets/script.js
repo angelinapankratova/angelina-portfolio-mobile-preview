@@ -144,6 +144,8 @@
         video.preload = preload;
         video.muted = true;
         video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
         video.src = source;
         video.dataset.mobileLoaded = 'true';
         video.load();
@@ -186,14 +188,23 @@
           }
         }
 
-        // Prepare just one upcoming film while it is still below the viewport.
+        // Prepare animation loops well before they enter the viewport.
+        // Two upcoming animations may download in advance; only the visible loop plays.
         const activeIndex = activeMobileVideo ? loopVideos.indexOf(activeMobileVideo) : -1;
-        const upcoming = loopVideos.slice(activeIndex + 1).find(video => {
+        const upcomingVideos = loopVideos.slice(activeIndex + 1).filter(video => {
           if (video.dataset.mobileLoaded === 'true') return false;
           const rect = video.getBoundingClientRect();
-          return rect.top > vh * 0.15 && rect.top < vh * 1.65;
+          return rect.bottom > -vh && rect.top < vh * 4.5;
         });
-        if (upcoming) prepareMobileVideo(upcoming, 'metadata');
+        const upcomingAnimations = upcomingVideos
+          .filter(video => video.classList.contains('mc-gif-video'))
+          .slice(0, 2);
+        upcomingAnimations.forEach(video => prepareMobileVideo(video, 'auto'));
+
+        const upcomingFilm = upcomingVideos.find(video =>
+          !video.classList.contains('mc-gif-video')
+        );
+        if (upcomingFilm) prepareMobileVideo(upcomingFilm, 'metadata');
       };
       const scheduleMobileVideoSync = () => {
         if (mobileVideoFrame) return;
@@ -201,7 +212,7 @@
       };
       document.addEventListener('angelina:manual-video-state', scheduleMobileVideoSync);
       const mobileVideoObserver = new IntersectionObserver(scheduleMobileVideoSync, {
-        rootMargin: '100px 0px',
+        rootMargin: '220px 0px',
         threshold: [0, .18, .35, .65]
       });
       loopVideos.forEach(video => {

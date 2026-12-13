@@ -1,4 +1,4 @@
-/* ANGELINA mobile case manual video controller — v1.5.1 */
+/* ANGELINA mobile case manual video controller — v1.5.2-preview */
 (() => {
   'use strict';
 
