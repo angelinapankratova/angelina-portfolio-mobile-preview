@@ -5,9 +5,14 @@
   const header = document.querySelector('#site-header');
   const hero = document.querySelector('#hero-scroll-content');
   const fadeSections = Array.from(document.querySelectorAll('.scroll-fade'));
-  const loopVideos = Array.from(document.querySelectorAll('.loop-video'));
-  const mobileCase = matchMedia('(max-width:760px)').matches &&
-    document.body.matches('.page-chuh, .page-novabev');
+  const mobileViewport = matchMedia('(max-width:760px)').matches;
+  const isNewMobileCase = mobileViewport &&
+    document.body.matches('.page-21vek, .page-jecole, .page-ryki, .page-bonfesto, .page-paritetbank');
+  const mobileCase = mobileViewport &&
+    document.body.matches('.page-chuh, .page-novabev, .page-21vek, .page-jecole, .page-ryki, .page-bonfesto, .page-paritetbank');
+  const loopVideos = Array.from(document.querySelectorAll('.loop-video')).filter(video =>
+    isNewMobileCase ? Boolean(video.closest('.mobile-case')) : !video.closest('.mobile-case')
+  );
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (v) => { const t = clamp(v); return t*t*(3-2*t); };
 
@@ -134,14 +139,22 @@
       let activeMobileVideo = null;
       let mobileVideoFrame = 0;
       const prepareMobileVideo = (video, preload = 'auto') => {
-        if (!video || video.dataset.mobileLoaded === 'true' || !video.dataset.src) return;
+        const source = video && (video.dataset.mobileSrc || video.dataset.src);
+        if (!video || video.dataset.mobileLoaded === 'true' || !source) return;
         video.preload = preload;
-        video.src = video.dataset.src;
+        video.muted = true;
+        video.playsInline = true;
+        video.src = source;
         video.dataset.mobileLoaded = 'true';
         video.load();
       };
       const syncMobileVideos = () => {
         mobileVideoFrame = 0;
+        if (window.__ANGELINA_MANUAL_VIDEO_ACTIVE === true) {
+          loopVideos.forEach(video => video.pause());
+          activeMobileVideo = null;
+          return;
+        }
         if (document.hidden) {
           loopVideos.forEach(video => video.pause());
           activeMobileVideo = null;
@@ -168,7 +181,9 @@
         if (activeMobileVideo) {
           prepareMobileVideo(activeMobileVideo, 'auto');
           const playPromise = activeMobileVideo.play();
-          if (playPromise && playPromise.catch) playPromise.catch(() => {});
+          if (playPromise && playPromise.catch) {
+            playPromise.catch(() => { activeMobileVideo.controls = true; });
+          }
         }
 
         // Prepare just one upcoming film while it is still below the viewport.
@@ -184,12 +199,16 @@
         if (mobileVideoFrame) return;
         mobileVideoFrame = requestAnimationFrame(syncMobileVideos);
       };
+      document.addEventListener('angelina:manual-video-state', scheduleMobileVideoSync);
       const mobileVideoObserver = new IntersectionObserver(scheduleMobileVideoSync, {
         rootMargin: '100px 0px',
         threshold: [0, .18, .35, .65]
       });
       loopVideos.forEach(video => {
         video.preload = 'none';
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
         mobileVideoObserver.observe(video);
       });
       window.addEventListener('scroll', scheduleMobileVideoSync, { passive: true });
@@ -220,6 +239,11 @@
     if (mobileCase) {
       let activeMobileVideo = null;
       const syncMobileFallback = () => {
+        if (window.__ANGELINA_MANUAL_VIDEO_ACTIVE === true) {
+          loopVideos.forEach(video => video.pause());
+          activeMobileVideo = null;
+          return;
+        }
         const vh = window.innerHeight || document.documentElement.clientHeight;
         const candidates = loopVideos.map(video => {
           const rect = video.getBoundingClientRect();
@@ -231,8 +255,12 @@
         activeMobileVideo = next;
         loopVideos.forEach(video => { if (video !== next) video.pause(); });
         if (next) {
-          if (next.dataset.src && !next.src) { next.src = next.dataset.src; next.load(); }
-          const playing = next.play(); if (playing?.catch) playing.catch(()=>{});
+          const source = next.dataset.mobileSrc || next.dataset.src;
+          if (source && !next.src) { next.src = source; next.load(); }
+          next.muted = true;
+          next.loop = true;
+          next.playsInline = true;
+          const playing = next.play(); if (playing?.catch) playing.catch(()=>{next.controls = true;});
         }
       };
       window.addEventListener('scroll', syncMobileFallback, {passive:true});

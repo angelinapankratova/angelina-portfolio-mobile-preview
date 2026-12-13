@@ -1,4 +1,4 @@
-/* ANGELINA mobile case base — v1.5.0 */
+/* ANGELINA mobile case base — v1.5.1 */
 @font-face {
   font-family: "Instrument Sans Mobile";
   src: url("./mobile/fonts/instrument-sans-500.woff2") format("woff2");
@@ -105,6 +105,7 @@
     padding: 0;
     color: #000;
     font-family: "Instrument Sans Mobile", sans-serif;
+    font-synthesis: none;
     font-size: 16px;
     font-weight: 500;
     line-height: 20px;
@@ -145,6 +146,7 @@
     padding: 0;
     color: #000;
     font-family: "Instrument Sans Mobile", sans-serif;
+    font-synthesis: none;
     font-size: 16px;
     font-weight: 500;
     line-height: 20px;
@@ -219,6 +221,7 @@
     background: transparent;
     color: #aaa;
     font-family: "Instrument Sans Mobile", sans-serif;
+    font-synthesis: none;
     font-weight: 500;
     line-height: 19.5px;
     text-align: center;
@@ -360,6 +363,7 @@
     padding: 0;
     color: #000;
     font-family: "Instrument Sans Mobile", sans-serif;
+    font-synthesis: none;
     font-size: 18px;
     font-weight: 700;
     line-height: 22px;
@@ -370,6 +374,7 @@
     padding: 0;
     color: #757575;
     font-family: "Instrument Sans Mobile", sans-serif;
+    font-synthesis: none;
     font-size: 16px;
     font-weight: 500;
     line-height: 24px;
