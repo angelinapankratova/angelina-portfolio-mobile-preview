@@ -288,7 +288,8 @@
     filter: none !important;
   }
 
-  .mobile-case .mc-gif .mc-gif-video {
+  .mobile-case .mc-gif .mc-gif-video,
+  .mobile-case .mc-gif .mc-gif-image {
     display: block;
     position: absolute;
     inset: 0;
@@ -296,7 +297,39 @@
     height: 100%;
     margin: 0;
     padding: 0;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent !important;
     object-fit: contain;
+    object-position: center;
+  }
+
+  /* Bonfesto's New Year GIF sits inside a 16 px inset stack.
+     The GIF itself fills that stack and must not add another inset. */
+  body.page-bonfesto .mobile-case .mc-stack.mc-stack--gap0 {
+    width: calc(100% - 32px) !important;
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+    padding: 0 !important;
+  }
+
+  body.page-bonfesto .mobile-case .mc-stack.mc-stack--gap0 > figure.mc-gif[data-figma-frame="1 Gif"] {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-self: stretch;
+  }
+
+  body.page-bonfesto .mobile-case .mc-gif[data-figma-frame="1 Gif"] .mc-gif-video {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  body.page-ryki .mobile-case .mc-gif[data-figma-frame="3 Gif"] .mc-gif-image {
+    object-fit: cover;
     object-position: center;
   }
 

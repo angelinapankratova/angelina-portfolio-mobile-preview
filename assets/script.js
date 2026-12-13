@@ -1,4 +1,4 @@
-/* Angelina Pankratova / Portfolio v6 — reversible, scroll-linked motion. */
+/* Angelina Pankratova / Portfolio v6 — mobile media loading update v1.5.3. */
 (() => {
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,6 +13,25 @@
   const loopVideos = Array.from(document.querySelectorAll('.loop-video')).filter(video =>
     isNewMobileCase ? Boolean(video.closest('.mobile-case')) : !video.closest('.mobile-case')
   );
+
+  // Start fetching and decoding lossless mobile case images before they enter the viewport.
+  // The original 3x WebP files remain untouched; this only changes loading priority.
+  if (mobileCase && 'IntersectionObserver' in window) {
+    const caseImages = Array.from(document.querySelectorAll('.mobile-case img[loading="lazy"]'));
+    if (caseImages.length) {
+      const imagePrefetchObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const image = entry.target;
+          image.fetchPriority = 'low';
+          image.loading = 'eager';
+          if (typeof image.decode === 'function') image.decode().catch(() => {});
+          imagePrefetchObserver.unobserve(image);
+        }
+      }, { rootMargin: '900px 0px', threshold: 0.01 });
+      caseImages.forEach(image => imagePrefetchObserver.observe(image));
+    }
+  }
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (v) => { const t = clamp(v); return t*t*(3-2*t); };
 
