@@ -1,0 +1,429 @@
+/* ANGELINA mobile case base — v1.5.0 */
+@font-face {
+  font-family: "Instrument Sans Mobile";
+  src: url("./mobile/fonts/instrument-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans Mobile";
+  src: url("./mobile/fonts/instrument-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Funnel Sans Mobile";
+  src: url("./mobile/fonts/funnel-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.mobile-case { display: none; }
+.mc-footer { display: none; }
+
+@media (max-width: 760px) {
+  body.page-21vek,
+  body.page-jecole,
+  body.page-ryki,
+  body.page-bonfesto,
+  body.page-paritetbank {
+    min-width: 320px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #fff;
+  }
+
+  body.page-21vek .site-header,
+  body.page-jecole .site-header,
+  body.page-ryki .site-header,
+  body.page-bonfesto .site-header,
+  body.page-paritetbank .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    width: 100%;
+    height: 56px;
+    min-height: 56px;
+    box-sizing: border-box;
+    background: #fff;
+    border-bottom: 1px solid #e9e9e9;
+    box-shadow: none;
+  }
+
+  body.page-21vek .case-header-inner,
+  body.page-jecole .case-header-inner,
+  body.page-ryki .case-header-inner,
+  body.page-bonfesto .case-header-inner,
+  body.page-paritetbank .case-header-inner,
+  body.page-21vek .site-header > div:first-child,
+  body.page-jecole .site-header > div:first-child,
+  body.page-ryki .site-header > div:first-child,
+  body.page-bonfesto .site-header > div:first-child,
+  body.page-paritetbank .site-header > div:first-child,
+  body.page-21vek .site-header .header-inner,
+  body.page-jecole .site-header .header-inner,
+  body.page-ryki .site-header .header-inner,
+  body.page-bonfesto .site-header .header-inner,
+  body.page-paritetbank .site-header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 56px;
+    min-height: 56px;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  body.page-21vek .case-brand,
+  body.page-jecole .case-brand,
+  body.page-ryki .case-brand,
+  body.page-bonfesto .case-brand,
+  body.page-paritetbank .case-brand {
+    display: none !important;
+  }
+
+  body.page-21vek .case-home,
+  body.page-jecole .case-home,
+  body.page-ryki .case-home,
+  body.page-bonfesto .case-home,
+  body.page-paritetbank .case-home,
+  body.page-21vek .site-header a:first-of-type,
+  body.page-jecole .site-header a:first-of-type,
+  body.page-ryki .site-header a:first-of-type,
+  body.page-bonfesto .site-header a:first-of-type,
+  body.page-paritetbank .site-header a:first-of-type {
+    display: inline-flex;
+    align-items: center;
+    min-height: 20px;
+    margin: 0;
+    padding: 0;
+    color: #000;
+    font-family: "Instrument Sans Mobile", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    text-decoration: none;
+    white-space: pre;
+  }
+
+  body.page-21vek .case-navigation,
+  body.page-jecole .case-navigation,
+  body.page-ryki .case-navigation,
+  body.page-bonfesto .case-navigation,
+  body.page-paritetbank .case-navigation {
+    display: none !important;
+  }
+
+  .mobile-case .mc-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 170px;
+    min-height: 170px;
+    max-height: 170px;
+    margin: 0;
+    padding: 100px 16px 50px;
+    box-sizing: border-box;
+    border: 0;
+    background: #fff;
+  }
+
+  .mobile-case .mc-footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 50%;
+    min-height: 20px;
+    margin: 0;
+    padding: 0;
+    color: #000;
+    font-family: "Instrument Sans Mobile", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    text-decoration: none;
+    white-space: pre;
+  }
+
+  .mobile-case .mc-footer a:last-child {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  body.page-21vek .mobile-case,
+  body.page-jecole .mobile-case,
+  body.page-ryki .mobile-case,
+  body.page-bonfesto .mobile-case,
+  body.page-paritetbank .mobile-case {
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 106px 0 0;
+    box-sizing: border-box;
+    background: #fff;
+  }
+
+  .mobile-case *,
+  .mobile-case *::before,
+  .mobile-case *::after {
+    box-sizing: border-box;
+  }
+
+  .mobile-case .mc-title {
+    width: calc(100% - 32px);
+    margin: 0 16px 50px;
+    padding: 0;
+  }
+
+  .mobile-case .mc-title h1 {
+    margin: 0;
+    padding: 0;
+    color: #000;
+    font-family: "Funnel Sans Mobile", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 30px;
+    white-space: pre-line;
+  }
+
+  .mobile-case .mc-tags {
+    display: grid;
+    grid-template-columns: repeat(2, 140px);
+    grid-auto-rows: 25px;
+    column-gap: 8px;
+    row-gap: 8px;
+    width: 100%;
+    margin: 24px 0 0;
+    padding: 0;
+  }
+
+  .mobile-case .mc-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 25px;
+    margin: 0;
+    padding: 0 6px;
+    border: 1px solid #aaa;
+    border-radius: 58px;
+    background: transparent;
+    color: #aaa;
+    font-family: "Instrument Sans Mobile", sans-serif;
+    font-weight: 500;
+    line-height: 19.5px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .mobile-case .mc-tag--11 { font-size: 11px; }
+  .mobile-case .mc-tag--14 { font-size: 14px; }
+
+  .mobile-case .mc-media {
+    display: block;
+    width: calc(100% - 32px);
+    margin: 0 16px;
+    padding: 0;
+    border: 0;
+  }
+
+  .mobile-case .mc-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .mobile-case .mc-video,
+  .mobile-case .mc-gif {
+    position: relative;
+    overflow: hidden;
+    background: #e9e9e9;
+  }
+
+  .mobile-case .mc-video-element {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #e9e9e9;
+    object-fit: cover;
+  }
+
+  .mobile-case .mc-gif img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    object-fit: cover;
+  }
+
+  .mobile-case .mc-video .main-film-play {
+    z-index: 4;
+    cursor: pointer;
+  }
+
+  .mobile-case .mc-video .main-film-play[hidden] {
+    display: none !important;
+  }
+
+  .mobile-case .mc-stack {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 32px);
+    margin: 0 16px;
+    padding: 0;
+  }
+
+  .mobile-case .mc-stack--gap8 { gap: 8px; }
+  .mobile-case .mc-stack--gap0 { gap: 0; }
+
+  .mobile-case .mc-stack > .mc-media {
+    width: 100%;
+    margin: 0;
+  }
+
+  .mobile-case .mc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 8px;
+    width: calc(100% - 32px);
+    margin: 0 16px;
+    padding: 0;
+  }
+
+  .mobile-case .mc-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-case .mc-grid-item {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-case .mc-grid-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .mobile-case .mc-stack > .mc-grid,
+  .mobile-case .mc-stack > .mc-3d {
+    width: 100%;
+    margin: 0;
+  }
+
+  .mobile-case .mc-info {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    width: 100%;
+    margin: 0;
+    padding: 0 16px;
+  }
+
+  .mobile-case .mc-info-row {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-case .mc-info-row h2 {
+    margin: 0 0 16px;
+    padding: 0;
+    color: #000;
+    font-family: "Instrument Sans Mobile", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 22px;
+  }
+
+  .mobile-case .mc-info-row p {
+    margin: 0;
+    padding: 0;
+    color: #757575;
+    font-family: "Instrument Sans Mobile", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    white-space: pre-line;
+  }
+
+  .mobile-case .mc-mt-8 { margin-top: 8px; }
+  .mobile-case .mc-mt-50 { margin-top: 50px; }
+  .mobile-case .mc-mt-100 { margin-top: 100px; }
+
+  .mobile-case .mc-grid--posters,
+  .mobile-case .mc-grid--paritetbank-small,
+  .mobile-case .mc-grid--paritetbank-four,
+  .mobile-case .mc-grid--jecole-details {
+    gap: 8px;
+  }
+
+  .mobile-case .mc-3d {
+    position: relative;
+    overflow: visible;
+    width: calc(100% - 32px);
+    margin: 0 16px;
+    padding: 0;
+  }
+
+  .mobile-case .mc-3d__bg {
+    position: absolute;
+    z-index: 0;
+    background: rgb(255, 247, 244);
+  }
+
+  .mobile-case .mc-3d__img {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    object-fit: contain;
+  }
+
+  .mobile-case .mc-3d__img--10 { z-index: 2; }
+
+  .mobile-case .mc-3d__img--11 { z-index: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.page-21vek .scroll-fade,
+  body.page-jecole .scroll-fade,
+  body.page-ryki .scroll-fade,
+  body.page-bonfesto .scroll-fade,
+  body.page-paritetbank .scroll-fade {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
