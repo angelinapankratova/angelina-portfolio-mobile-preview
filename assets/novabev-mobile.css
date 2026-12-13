@@ -135,10 +135,7 @@
     border: 0;
     border-radius: 0 !important;
   }
-  /* These three Figma frames use imageScaleMode: FILL; all other mobile image frames use STRETCH. */
-  .page-novabev .nv-mobile-image[data-image-fill="cover"] img {
-    object-fit: cover;
-  }
+  /* Exact Figma image crops are baked into the 3× lossless frame assets above. */
 
   .page-novabev .nv-mobile-hero-images {
     display: flex;
