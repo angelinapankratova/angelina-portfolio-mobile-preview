@@ -1,5 +1,5 @@
 /*
- * CHUH Matcha — mobile layout v1.3.9.9
+ * CHUH Matcha — mobile layout v1.4.3
  * All mobile measurements below are taken from Cases.fig (390 px artboard).
  * Desktop styles and desktop geometry are not changed by this file.
  */
@@ -256,11 +256,14 @@
     object-fit: cover;
     border-radius: 0 !important;
   }
-  /* Figma Imgs 2 uses imageScaleMode: STRETCH across the full 358 × 283 frame. */
+  /* Figma Imgs 2: preserve the original 1920 × 1080 asset and apply its exact image transform. */
+  .page-chuh .gallery-media[data-figma-frame="Imgs 1"] img {
+    object-fit: cover;
+  }
   .page-chuh .gallery-media[data-figma-frame="Imgs 2"] img {
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: -3.807% auto auto -20.206%;
+    width: 146.69%;
+    height: 104.50%;
     object-fit: fill;
   }
 
