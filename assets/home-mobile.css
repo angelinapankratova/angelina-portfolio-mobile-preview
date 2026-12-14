@@ -115,17 +115,10 @@ html { scroll-padding-top:56px; -webkit-text-size-adjust:100%; text-size-adjust:
   white-space:nowrap;
 }
 .page-home .hero-first-line,.page-home .hero-second-line { display:block; }
-/* Keep the real i visible in WebKit. Only its dot is painted separately;
-   the original per-letter opacity animation applies to both together. */
+/* On mobile, use the real dot of the letter "i" — just like on desktop.
+   No separate square is drawn; the glyph itself receives the accent color. */
 .page-home .hero-i .reveal-letter {
-  position:relative; background-image:none;
-  -webkit-background-clip:border-box; background-clip:border-box;
-  color:var(--ink); -webkit-text-fill-color:var(--ink);
-}
-.page-home .hero-i .reveal-letter::after {
-  content:''; position:absolute; pointer-events:none;
-  left:.055em; top:var(--mobile-i-dot-top,.233636em);
-  width:.160em; height:.162em; background:var(--accent);
+  position:relative;
 }
 .page-home .skill-lines {
   inset:auto 16px auto 16px; top:calc(var(--mobile-heading) * 4 + 162px);

@@ -19,7 +19,7 @@
   font:700 2.5cqw/2.5cqw 'Funnel Sans',sans-serif;
   white-space:nowrap;
 }
-.sc-intro h1 .sc-ampersand {font-family:'Inter',sans-serif;}
+.sc-intro h1 .sc-ampersand {display:inline-block;font-family:'Inter',sans-serif;font-weight:700;font-size:1em;line-height:1;letter-spacing:0;vertical-align:baseline;}
 .sc-intro p {
   position:absolute;
   left:3.958333333cqw;
