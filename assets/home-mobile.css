@@ -115,10 +115,27 @@ html { scroll-padding-top:56px; -webkit-text-size-adjust:100%; text-size-adjust:
   white-space:nowrap;
 }
 .page-home .hero-first-line,.page-home .hero-second-line { display:block; }
-/* On mobile, use the real dot of the letter "i" — just like on desktop.
-   No separate square is drawn; the glyph itself receives the accent color. */
+/* Render the same native Instrument Sans glyph in two non-overlapping
+   color regions. The clip boundary lies in the empty gap between its dot
+   and stem. No background-clip text or drawn square is used on mobile. */
 .page-home .hero-i .reveal-letter {
-  position:relative;
+  display:inline-block; position:relative; margin-right:-.004em;
+  background:none; color:transparent; -webkit-text-fill-color:transparent;
+  --mobile-i-split:calc(var(--mobile-i-dot-top,.12em) + .196em);
+}
+.page-home .hero-i .reveal-letter::before,
+.page-home .hero-i .reveal-letter::after {
+  content:'i'; position:absolute; inset:0; pointer-events:none;
+  font:inherit; letter-spacing:inherit;
+  background:none; text-shadow:none; -webkit-text-stroke:0;
+}
+.page-home .hero-i .reveal-letter::before {
+  color:var(--accent); -webkit-text-fill-color:var(--accent);
+  clip-path:inset(0 0 calc(100% - var(--mobile-i-split)) 0);
+}
+.page-home .hero-i .reveal-letter::after {
+  color:var(--ink); -webkit-text-fill-color:var(--ink);
+  clip-path:inset(var(--mobile-i-split) 0 0 0);
 }
 .page-home .skill-lines {
   inset:auto 16px auto 16px; top:calc(var(--mobile-heading) * 4 + 162px);
