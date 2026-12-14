@@ -1,7 +1,8 @@
-/* ANGELINA RU Desktop v1.6.2: Noto Sans for all former Instrument Sans text.
+/* ANGELINA RU Desktop v1.6.3: Noto Sans only for Russian text blocks.
    The font is retrieved from the official Google Fonts repository at update installation.
    It is stored as a single shared local variable font for all Russian desktop pages.
-   EN and mobile styles, case titles in Funnel Sans, and the Inter ampersand are unchanged. */
+   English-only elements use the original shared typography (including switcher).
+   English and mobile pages, sizes, spacing, media, and animation logic are unchanged. */
 @font-face {
   font-family:'Angelina RU Noto Sans';
   font-style:normal;
@@ -48,7 +49,7 @@
   .sc-copy > .sc-tags { margin-top:24px; }
 
 
-  /* Use one family for both scripts, preserving original sizes and weights. */
+  /* Russian text blocks only: use a consistent face for Cyrillic and inline Latin. */
   html[lang=ru] .ru-type,html[lang=ru] .ru-type p,html[lang=ru] .ru-type span {font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;}
   .ru-copy,.ru-copy p {font-size:13px;line-height:19.5px;font-weight:500;}
   .ru-copy {height:auto !important;min-width:0;white-space:normal;overflow-wrap:break-word;}
@@ -297,16 +298,6 @@
   html[lang="ru"] .teos-pro-canvas [data-ru-description="2"] > .ru-info-row:nth-child(2) { margin-top:24px; }
   html[lang="ru"] .teos-pro-canvas [data-ru-description="2"] > .ru-info-row:nth-child(3) { margin-top:24px; }
 
-  /* v1.6.2 — cover the inherited Instrument Sans on Latin labels as well.
-     Do not restyle headings authored in Funnel Sans or the Inter ampersand. */
-  html[lang="ru"] body,
-  html[lang="ru"] :is(.skill-pill,.about-years,.tag,.tag .home-desktop-copy,
-      .grid-meta > span,.footer-inner a,.hover-view,.case-home,.case-navigation a,
-      .pb-tag,.bf-tag,.ryki-tag,.jecole-tag,.twentyone-tag,
-      .teos-pro-tags span,.sc-tags span,.ap-tags span,
-      .desktop-language-switcher a,.upcoming-toast) {
-    font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;
-  }
   /* Preserve the award/year pair on a single line without forcing other wraps. */
   html[lang="ru"] .page-home .featured-copy .ru-award-year { white-space:nowrap; }
 }
