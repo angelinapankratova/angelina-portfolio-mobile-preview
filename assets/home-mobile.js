@@ -93,8 +93,8 @@
   document.fonts?.addEventListener?.('loadingdone', alignMobileAccentDot);
   window.addEventListener('resize', () => window.requestAnimationFrame(alignMobileAccentDot), {passive: true});
 
-  // The desktop hero ends much sooner. On mobile, fade the headline and skills
-  // only as each group passes underneath the header; visible pills retain ink.
+  // On mobile, keep the headline and skill groups fully opaque as they scroll.
+  // Preserve the existing scroll translation and individual entrance animations.
   const heroContent = document.getElementById('hero-scroll-content');
   const heroTitle = document.querySelector('.hero-title');
   const heroSkills = document.querySelector('.skill-lines');
@@ -121,7 +121,7 @@
       const progress = reducedMotion.matches ? 0 : Math.max(0, Math.min(1,
         (window.scrollY - (part.offsetTop - headerHeight)) / Math.max(1,part.offsetHeight)));
       const eased = progress * progress * (3 - 2 * progress);
-      part.style.opacity = String(1 - eased);
+      part.style.opacity = '1';
       part.style.transform = `translate3d(0,${-22 * eased}px,0)`;
     });
   }
