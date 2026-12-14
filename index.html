@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="assets/language-route-v1600.js"></script>
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Angelina Pankratova — multidisciplinary design, art direction, key visuals, motion and 3D.">
   <title>pankratova. — From ideas to final frame.</title>
@@ -43,6 +44,8 @@
   <script>document.documentElement.classList.add("js-motion")</script>
   <script defer src="assets/home-motion.js?v=1405"></script>
   <script defer src="assets/home-mobile.js?v=1544"></script>
+  <link rel="stylesheet" href="assets/language-switcher-v1600.css">
+  <script defer src="assets/language-switcher-v1600.js"></script>
 </head>
 <body class="page-home" id="top">
   <!-- Header: dimensions, order and icon shapes based on Portfolio(1).fig -->
@@ -212,5 +215,9 @@
     </div>
   </footer>
   <div class="upcoming-toast" role="status" aria-live="polite" id="upcoming-toast"></div>
+
+  <nav class="desktop-language-switcher" aria-label="Website language" data-desktop-language-switcher>
+    <a href="./?lang=en" data-language-choice="en" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="ru/?lang=ru" data-language-choice="ru" lang="ru" hreflang="ru" aria-label="Русский">RU</a>
+  </nav>
 </body>
 </html>
