@@ -1,8 +1,15 @@
-/* ANGELINA RU Desktop v1.6.0 — Figma parts 1 and 2. New locale only. */
-/* Prefer a locally installed complete Instrument Sans; the existing site WOFF2 is Latin-only.
-   No new font binary is distributed. Cyrillic falls back to Arial if unavailable. */
-@font-face {font-family:'Angelina RU Instrument';font-style:normal;font-weight:500;src:local('Instrument Sans Medium'),local('InstrumentSans-Medium'),url('./mobile/fonts/instrument-sans-500.woff2') format('woff2');font-display:swap;}
-@font-face {font-family:'Angelina RU Instrument';font-style:normal;font-weight:700;src:local('Instrument Sans Bold'),local('InstrumentSans-Bold'),url('./mobile/fonts/instrument-sans-700.woff2') format('woff2');font-display:swap;}
+/* ANGELINA RU Desktop v1.6.2: Noto Sans for all former Instrument Sans text.
+   The font is retrieved from the official Google Fonts repository at update installation.
+   It is stored as a single shared local variable font for all Russian desktop pages.
+   EN and mobile styles, case titles in Funnel Sans, and the Inter ampersand are unchanged. */
+@font-face {
+  font-family:'Angelina RU Noto Sans';
+  font-style:normal;
+  font-weight:100 900;
+  font-stretch:normal;
+  src:url('./ru-fonts/noto-sans-variable.ttf') format('truetype');
+  font-display:swap;
+}
 /* ANGELINA — desktop case typography v1.5.5.
    Nine cases only. Keep the approved mobile layout and >=1920px design intact.
    At narrower desktop widths use native CSS text sizes and flexible block heights,
@@ -41,15 +48,15 @@
   .sc-copy > .sc-tags { margin-top:24px; }
 
 
-  /* Russian text only. Existing Latin labels and original media remain untouched. */
-  html[lang=ru] .ru-type,html[lang=ru] .ru-type p,html[lang=ru] .ru-type span {font-family:'Angelina RU Instrument',Arial,sans-serif;}
+  /* Use one family for both scripts, preserving original sizes and weights. */
+  html[lang=ru] .ru-type,html[lang=ru] .ru-type p,html[lang=ru] .ru-type span {font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;}
   .ru-copy,.ru-copy p {font-size:13px;line-height:19.5px;font-weight:500;}
   .ru-copy {height:auto !important;min-width:0;white-space:normal;overflow-wrap:break-word;}
   .ru-copy .ru-paragraph {display:block;margin:0;white-space:normal;}
   .ru-copy .ru-paragraph + .ru-paragraph {margin-top:7px;}
   .ru-label {font-size:14px;line-height:17px;font-weight:700;}
-  .page-case .case-home {font-family:'Angelina RU Instrument',Arial,sans-serif;font-size:13px;line-height:20px;}
-  .case-navigation a.ru-type {font-family:'Angelina RU Instrument',Arial,sans-serif;font-size:13px;line-height:20px;white-space:pre;}
+  .page-case .case-home {font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;font-size:13px;line-height:20px;}
+  .case-navigation a.ru-type {font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;font-size:13px;line-height:20px;white-space:pre;}
   .ru-desc-grid {align-content:start;}
   .ru-desc-rows {display:flex;flex-direction:column;align-items:stretch;}
   .ru-desc-rows > .ru-info-row {position:relative;inset:auto !important;height:auto !important;display:grid;grid-template-columns:15.520833cqw minmax(0,45.729167cqw);padding:0 0 0 3.958333cqw;margin:0;align-items:start;gap:0;flex:none;}
@@ -63,20 +70,20 @@
   .sc-copy > .sc-tags {margin-top:24px;}
   .page-selected-campaigns .sc-intro h1 .sc-ampersand {font-family:'Inter',sans-serif;}
   .ap-description {width:45.78125cqw;}
-  .page-home .hero-title {font-family:'Angelina RU Instrument',Arial,sans-serif;font-size:min(140px,7.2916667vw);line-height:1;}
-  .page-home .contact-title {font-family:'Angelina RU Instrument',Arial,sans-serif;font-size:min(140px,7.2916667vw);line-height:1;}
+  .page-home .hero-title {font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;font-size:min(140px,7.2916667vw);line-height:1;}
+  .page-home .contact-title {font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;font-size:min(140px,7.2916667vw);line-height:1;}
   .page-home .contact-headline {height:clamp(210px,15.1041667vw,290px);}
-  .page-home .about-description {font:500 13px/19.5px 'Angelina RU Instrument',Arial,sans-serif;min-height:96px;}
-  .page-home .section-kicker {font:700 14px/17px 'Angelina RU Instrument',Arial,sans-serif;}
-  .page-home .featured-copy p {font:500 13px/19.5px 'Angelina RU Instrument',Arial,sans-serif;}
+  .page-home .about-description {font:500 13px/19.5px 'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;min-height:96px;}
+  .page-home .section-kicker {font:700 14px/17px 'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;}
+  .page-home .featured-copy p {font:500 13px/19.5px 'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;}
   .page-home .featured-copy {top:69.2093023%;}
   .page-home .featured-project-second .featured-copy {top:70.1395349%;}
   .page-home .featured-project-second .featured-copy p {margin-top:19.5px;}
-  .page-home .hover-view {font-family:'Angelina RU Instrument',Arial,sans-serif;}
+  .page-home .hover-view {font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;}
   .page-home .main-nav {gap:32px;}
-  .page-home .main-nav a {font-family:'Angelina RU Instrument',Arial,sans-serif;font-size:11px;}
-  .page-home .footer-inner h3 {font:700 14px/18px 'Funnel Sans','Angelina RU Instrument',Arial,sans-serif;}
-  .page-home .back-top {font-family:'Angelina RU Instrument',Arial,sans-serif;width:auto;text-align:right;}
+  .page-home .main-nav a {font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;font-size:11px;}
+  .page-home .footer-inner h3 {font:700 14px/18px 'Funnel Sans','Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;}
+  .page-home .back-top {font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;width:auto;text-align:right;}
   @media (max-width:1080px) {
     .page-home .featured-copy,.page-home .featured-project-second .featured-copy {top:55%;}
     .page-home .featured-copy p,.page-home .featured-project-second .featured-copy p {margin-top:12px;font-size:13px;line-height:19.5px;}
@@ -289,4 +296,17 @@
   html[lang="ru"] .teos-pro-canvas [data-ru-description="2"] { min-height:0; padding-top:0.625000000cqw; padding-bottom:0.625000000cqw; }
   html[lang="ru"] .teos-pro-canvas [data-ru-description="2"] > .ru-info-row:nth-child(2) { margin-top:24px; }
   html[lang="ru"] .teos-pro-canvas [data-ru-description="2"] > .ru-info-row:nth-child(3) { margin-top:24px; }
+
+  /* v1.6.2 — cover the inherited Instrument Sans on Latin labels as well.
+     Do not restyle headings authored in Funnel Sans or the Inter ampersand. */
+  html[lang="ru"] body,
+  html[lang="ru"] :is(.skill-pill,.about-years,.tag,.tag .home-desktop-copy,
+      .grid-meta > span,.footer-inner a,.hover-view,.case-home,.case-navigation a,
+      .pb-tag,.bf-tag,.ryki-tag,.jecole-tag,.twentyone-tag,
+      .teos-pro-tags span,.sc-tags span,.ap-tags span,
+      .desktop-language-switcher a,.upcoming-toast) {
+    font-family:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;
+  }
+  /* Preserve the award/year pair on a single line without forcing other wraps. */
+  html[lang="ru"] .page-home .featured-copy .ru-award-year { white-space:nowrap; }
 }
