@@ -1,0 +1,23 @@
+/* ANGELINA v1.5.4.3: mobile typography, only Selected Campaigns and App Promo. */
+@font-face {
+  font-family: "Angelina Mobile Inter";
+  src: url("./mobile/fonts/InterBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0026;
+}
+@media (max-width:760px) {
+  body.page-final-mobile:is(.page-selected-campaigns,.page-app-promo) {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body.page-final-mobile.page-selected-campaigns .mobile-case .mf-title h1 .mf-ampersand {
+    font-family: "Angelina Mobile Inter", "Inter", sans-serif;
+    font-size: inherit;
+    font-weight: 700;
+    line-height: 1;
+    font-synthesis: none;
+    letter-spacing: 0;
+  }
+}
