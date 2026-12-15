@@ -1,4 +1,11 @@
+# Search crawlers must be able to read noindex in the page HTML.
 User-agent: *
-Disallow: /angelina-portfolio-mobile-preview/
+Allow: /
 
-Sitemap: https://angelinapankratova.github.io/sitemap.xml
+# Portfolio media in both the main site and the mobile preview.
+User-agent: Googlebot-Image
+User-agent: Googlebot-Video
+User-agent: YandexImages
+User-agent: YandexVideo
+Disallow: /assets/
+Disallow: /angelina-portfolio-mobile-preview/assets/
