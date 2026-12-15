@@ -5,7 +5,7 @@
     font-style:normal;
     font-weight:100 900;
     font-display:swap;
-    src:url('ru-fonts/noto-sans-variable.ttf') format('truetype');
+    src:url('ru-fonts/noto-mobile-v1704.woff2') format('woff2');
   }
   html[lang=ru] {
     --ru-mobile-font:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;

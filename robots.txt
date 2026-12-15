@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /angelina-portfolio-mobile-preview/
+
+Sitemap: https://angelinapankratova.github.io/sitemap.xml

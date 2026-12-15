@@ -5,14 +5,57 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script src="../../assets/language-route-v1600.js?v=1700"></script>
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="TEOS Pro — high-protein drinks, campaign visuals, motion design and website visual content by Angelina Pankratova.">
-  <title>TEOS Pro — pankratova.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../../assets/styles.css?v=1405">
+  <meta name="description" content="An oversized protein drink bottle stands in for a volleyball and a tennis racket in a series of 3D key visuals and animations for TEOS Pro.">
+<title>TEOS Pro — Campaign and Motion Design | Angelina Pankratova</title>
+<script>
+/* At mobile widths every font is local, including when a link opens inside an app. */
+(() => {
+  const desktop = matchMedia('(min-width:761px)');
+  function desktopFonts() {
+    if (!desktop.matches) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.media = desktop.media;
+    link.setAttribute('blocking','render');
+    link.href = 'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Funnel+Sans:wght@400;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@700&display=swap';
+    document.head.appendChild(link);
+    if (desktop.removeEventListener) desktop.removeEventListener('change', desktopFonts);
+    else desktop.removeListener(desktopFonts);
+  }
+  if (desktop.matches) desktopFonts();
+  else if (desktop.addEventListener) desktop.addEventListener('change', desktopFonts);
+  else desktop.addListener(desktopFonts);
+})();
+</script>
+<noscript><link rel="stylesheet" media="(min-width:761px)" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Funnel+Sans:wght@400;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Inter:wght@700&amp;display=swap"></noscript>
+<link rel="canonical" href="https://angelinapankratova.github.io/projects/teos-pro/">
+<link rel="alternate" hreflang="en" href="https://angelinapankratova.github.io/projects/teos-pro/">
+<link rel="alternate" hreflang="ru" href="https://angelinapankratova.github.io/ru/projects/teos-pro/">
+<link rel="alternate" hreflang="x-default" href="https://angelinapankratova.github.io/projects/teos-pro/">
+<link rel="icon" sizes="16x16 32x32 48x48" href="../../favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="../../assets/icons/Monogram.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/TouchIcon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Angelina Pankratova — Portfolio">
+<meta property="og:url" content="https://angelinapankratova.github.io/projects/teos-pro/">
+<meta property="og:title" content="TEOS Pro — Campaign and Motion Design | Angelina Pankratova">
+<meta property="og:description" content="An oversized protein drink bottle stands in for a volleyball and a tennis racket in a series of 3D key visuals and animations for TEOS Pro.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://angelinapankratova.github.io/assets/share/Protein.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TEOS Pro — Campaign and Motion Design">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TEOS Pro — Campaign and Motion Design | Angelina Pankratova">
+<meta name="twitter:description" content="An oversized protein drink bottle stands in for a volleyball and a tennis racket in a series of 3D key visuals and animations for TEOS Pro.">
+<meta name="twitter:image" content="https://angelinapankratova.github.io/assets/share/Protein.jpg">
+<meta name="twitter:image:alt" content="TEOS Pro — Campaign and Motion Design">
+  <link rel="stylesheet" href="../../assets/styles.css?v=1704">
   <link rel="stylesheet" href="../../assets/teos-pro.css?v=1405">
   <script>document.documentElement.classList.add('js-motion')</script>
-  <script defer src="../../assets/final-cases-motion-v1540.js?v=1540"></script>
+  <script defer src="../../assets/final-cases-motion-v1540.js?v=1704"></script>
   <link rel="preload" href="../../assets/mobile/fonts/instrument-sans-500.woff2" as="font" type="font/woff2" crossorigin media="(max-width:760px)">
   <link rel="preload" href="../../assets/mobile/fonts/instrument-sans-700.woff2" as="font" type="font/woff2" crossorigin media="(max-width:760px)">
   <link rel="preload" href="../../assets/mobile/fonts/funnel-sans-700.woff2" as="font" type="font/woff2" crossorigin media="(max-width:760px)">
@@ -34,7 +77,7 @@
         <span>Key visuals</span><span>Motion</span><span>3D</span><span>Generative AI</span>
       </div>
       <figure class="teos-pro-hero-image scroll-fade">
-        <img src="../../assets/images/teos-pro-hero.webp" alt="TEOS PRO high-protein drink featured in a volleyball-inspired campaign visual" width="1920" height="1080" fetchpriority="high">
+        <picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><img src="../../assets/images/teos-pro-hero.webp" alt="TEOS PRO high-protein drink featured in a volleyball-inspired campaign visual" width="1920" height="1080" fetchpriority="high"></picture>
       </figure>
     </section>
 
@@ -60,7 +103,7 @@
 
     <section class="teos-pro-campaign-gallery" aria-label="TEOS Pro advertising campaign visuals and videos">
       <figure class="teos-pro-media teos-pro-video-one scroll-fade" data-figma-frame="1 Video">
-        <video id="teos-pro-video-1" controls data-src="../../assets/videos/teos-pro-video-1.mp4" poster="../../assets/images/teos-pro-video-1-poster.webp" playsinline preload="none" aria-label="TEOS Pro campaign film — click to play"></video>
+        <video id="teos-pro-video-1" controls data-src="../../assets/videos/teos-pro-video-1.mp4" data-poster="../../assets/images/teos-pro-video-1-poster.webp" playsinline preload="none" aria-label="TEOS Pro campaign film — click to play"></video>
         <button class="teos-pro-play" type="button" aria-label="Play TEOS Pro campaign film">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
@@ -77,7 +120,7 @@
       </figure>
 
       <figure class="teos-pro-media teos-pro-video-two scroll-fade" data-figma-frame="2 Video">
-        <video class="loop-video" autoplay muted loop playsinline preload="none" data-src="../../assets/videos/teos-pro-video-2.mp4" poster="../../assets/images/teos-pro-video-2-poster.webp" aria-label="TEOS Pro website and digital campaign video — autoplay muted"></video>
+        <video class="loop-video" autoplay muted loop playsinline preload="none" data-src="../../assets/videos/teos-pro-video-2.mp4" data-poster="../../assets/images/teos-pro-video-2-poster.webp" aria-label="TEOS Pro website and digital campaign video — autoplay muted"></video>
       </figure>
       <figure class="teos-pro-bottles scroll-fade" data-figma-frame="Img 5" aria-label="TEOS Pro product bottle renders">
         <img src="../../assets/images/teos-pro-bottles-composite.webp" alt="Two grey 3D bottle renders for TEOS Pro packaging" loading="lazy" decoding="async">
@@ -126,23 +169,23 @@
 <section class="mf-block mf-title mf-teos-title" data-figma-frame="Name TEOS Pro" data-figma-height="112" style="margin-top:0px"><h1>TEOS Pro</h1><div class="mc-tags" aria-label="Project disciplines"><span class="mc-tag">Key Visuals</span><span class="mc-tag">Motion</span><span class="mc-tag">3D</span><span class="mc-tag">Generative AI</span></div></section>
 <figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 10" style="margin-top:50px"><img src="../../assets/mobile/figma_frames_v1540/teos-img-10.webp" alt="" width="1074" height="603" loading="eager" decoding="async" fetchpriority="high"></figure>
 <section class="mc-info mf-block" data-figma-frame="About + Objective + Solution" style="margin-top:50px"><div class="mc-info-row scroll-fade" data-figma-height="230"><h2>About the project</h2><div class="mf-copy"><p>TEOS PRO is a high-protein product line featuring fermented milk drinks and milkshakes designed for an active lifestyle. The advertising campaign was developed to introduce the products to consumers, highlight their high protein content and communicate the brand&#x27;s motivational message: “Maximum Protein. Anything Is Possible.”</p></div></div><div class="mc-info-row scroll-fade" data-figma-height="206"><h2>Objective</h2><div class="mf-copy"><p>To create a distinctive advertising campaign that introduces TEOS Pro, communicates its key nutritional benefit and builds strong product recognition. The campaign needed to highlight the high protein content of both drinks and convey the motivational message behind the slogan “Maximum Protein. Anything Is Possible.”</p></div></div><div class="mc-info-row scroll-fade" data-figma-height="827"><h2>Solution</h2><div class="mf-copy"><p>The creative concept translates the campaign slogan into a bold visual metaphor, placing TEOS PRO at the centre of sporting action. Rather than simply showing the drinks alongside athletes, the products take the place of sports equipment, becoming an unexpected part of the activity itself.</p><p>Two compositions were developed around volleyball and tennis, featuring a male and a female athlete to appeal to different target audiences. In each scene, an athlete interacts with an oversized product bottle as if it were a ball or a racket, creating a playful sense of scale and movement. This approach makes the packaging the main visual focus, helping consumers recognise the products on store shelves while connecting them with energy, determination and the pursuit of personal goals.</p><p>Dynamic perspectives, expressive poses and vibrant colours reinforce the feeling of movement, while the prominent packaging and clear protein messaging ensure immediate product recognition. The key visuals were further adapted into a wide range of banner and digital advertising formats, maintaining visual consistency across different placements. Both compositions were also brought to life through motion design, adding energy and extending the creative concept into animated advertising.</p><p>The result is a visually striking campaign that transforms a functional product benefit into an engaging and memorable advertising idea.</p></div></div></section>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="1 Video" style="margin-top:50px;aspect-ratio:358/201"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/teos-pro-video-1.mp4" poster="../../assets/images/teos-pro-video-1-poster.webp" playsinline preload="none" width="358" height="201" aria-label="TEOS Pro campaign film — click to play"></video><button class="main-film-play" type="button" aria-label="Play 1 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 2" style="margin-top:8px"><img src="../../assets/mobile/figma_frames_v1540/teos-img-02.webp" alt="" width="1074" height="1443" loading="lazy" decoding="async" ></figure>
-<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 3" style="margin-top:8px"><img src="../../assets/mobile/figma_frames_v1540/teos-img-03.webp" alt="" width="1074" height="717" loading="lazy" decoding="async" ></figure>
-<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 4" style="margin-top:8px"><img src="../../assets/mobile/figma_frames_v1540/teos-img-04.webp" alt="" width="1074" height="603" loading="lazy" decoding="async" ></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="2 Video" style="margin-top:8px;aspect-ratio:358/239"><video class="mc-video-element loop-video" muted loop data-mobile-src="../../assets/videos/teos-pro-video-2.mp4" poster="../../assets/images/teos-pro-video-2-poster.webp" playsinline preload="none" width="358" height="239" aria-label="TEOS Pro website and digital campaign video — autoplay muted"></video></figure>
-<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 5" style="margin-top:8px"><img src="../../assets/mobile/figma_frames_v1540/teos-img-05.webp" alt="" width="1074" height="849" loading="lazy" decoding="async" ></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="1 Video" style="margin-top:50px;aspect-ratio:358/201"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/teos-pro-video-1.mp4" data-poster="../../assets/images/teos-pro-video-1-poster.webp" playsinline preload="none" width="358" height="201" aria-label="TEOS Pro campaign film — click to play"></video><button class="main-film-play" type="button" aria-label="Play 1 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 2" style="margin-top:8px"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201074%201443'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-02.webp" alt="" width="1074" height="1443" loading="lazy" decoding="async" ></picture></figure>
+<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 3" style="margin-top:8px"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201074%20717'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-03.webp" alt="" width="1074" height="717" loading="lazy" decoding="async" ></picture></figure>
+<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 4" style="margin-top:8px"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201074%20603'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-04.webp" alt="" width="1074" height="603" loading="lazy" decoding="async" ></picture></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="2 Video" style="margin-top:8px;aspect-ratio:358/239"><video class="mc-video-element loop-video" muted loop data-mobile-src="../../assets/videos/teos-pro-video-2.mp4" data-poster="../../assets/images/teos-pro-video-2-poster.webp" playsinline preload="none" width="358" height="239" aria-label="TEOS Pro website and digital campaign video — autoplay muted"></video></figure>
+<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 5" style="margin-top:8px"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201074%20849'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-05.webp" alt="" width="1074" height="849" loading="lazy" decoding="async" ></picture></figure>
 <section class="mc-info mf-block" data-figma-frame="About + Objective + Solution" style="margin-top:100px"><div class="mc-info-row scroll-fade" data-figma-height="206"><h2>About the project</h2><div class="mf-copy"><p>The project involved creating an extensive collection of visual content for the brand’s new website, including lifestyle imagery, product-focused compositions and sports-inspired visuals. The goal was to communicate the brand&#x27;s values through a consistent and contemporary visual language.</p></div></div><div class="mc-info-row scroll-fade" data-figma-height="278"><h2>Objective</h2><div class="mf-copy"><p>To develop a diverse collection of website imagery aligned with TEOS Pro’s established brand identity. The visuals needed to reflect an active and balanced lifestyle, combining themes of sport, energy, nutrition and everyday well-being. A key requirement was to maintain the brand&#x27;s colour palette and visual guidelines while creating content suitable for different sections and communication purposes across the website.</p></div></div><div class="mc-info-row scroll-fade" data-figma-height="556"><h2>Solution</h2><div class="mf-copy"><p>The visual direction was built around authentic lifestyle moments, active pursuits and product-focused imagery. A series of scenes was created to show the brand in different everyday contexts, from outdoor activities and fitness to nutrition and moments of relaxation.</p><p>AI-assisted image generation was combined with detailed compositing, meticulous retouching and post-production to achieve natural-looking human figures, realistic product integration and consistent visual quality. Particular attention was given to lighting, composition and the accuracy of product packaging.</p><p>The brand&#x27;s signature blue palette became the unifying element across the entire collection, creating visual consistency between different scenes and formats. The result is a versatile set of website visuals that reflects TEOS Pro’s energetic character while making the products feel relevant to everyday life.</p></div></div></section>
-<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 11" style="margin-top:50px"><img src="../../assets/mobile/figma_frames_v1540/teos-img-11.webp" alt="" width="1074" height="714" loading="lazy" decoding="async" ></figure>
-<div class="mc-grid scroll-fade mf-block" data-figma-frame="Img 6 + Img 7" style="margin-top:8px"><figure class="mc-grid-item mc-image " data-figma-frame="Img 6"><img src="../../assets/mobile/figma_frames_v1540/teos-img-06.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></figure><figure class="mc-grid-item mc-image " data-figma-frame="Img 7"><img src="../../assets/mobile/figma_frames_v1540/teos-img-07.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></figure></div>
-<div class="mc-grid scroll-fade mf-block" data-figma-frame="Img 9 + Img 8" style="margin-top:8px"><figure class="mc-grid-item mc-image " data-figma-frame="Img 9"><img src="../../assets/mobile/figma_frames_v1540/teos-img-09.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></figure><figure class="mc-grid-item mc-image " data-figma-frame="Img 8"><img src="../../assets/mobile/figma_frames_v1540/teos-img-08.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></figure></div>
-<div class="mc-grid scroll-fade mf-block" data-figma-frame="Img 12 + Img 13" style="margin-top:8px"><figure class="mc-grid-item mc-image " data-figma-frame="Img 12"><img src="../../assets/mobile/figma_frames_v1540/teos-img-12.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></figure><figure class="mc-grid-item mc-image " data-figma-frame="Img 13"><img src="../../assets/mobile/figma_frames_v1540/teos-img-13.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></figure></div>
-<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 16" style="margin-top:8px"><img src="../../assets/mobile/figma_frames_v1540/teos-img-16.webp" alt="" width="1074" height="1077" loading="lazy" decoding="async" ></figure>
-<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 18" style="margin-top:8px"><img src="../../assets/mobile/figma_frames_v1540/teos-img-18.webp" alt="" width="1074" height="921" loading="lazy" decoding="async" ></figure>
-<div class="mc-grid scroll-fade mf-block" data-figma-frame="Img 14 + Img 17" style="margin-top:8px"><figure class="mc-grid-item mc-image " data-figma-frame="Img 14"><img src="../../assets/mobile/figma_frames_v1540/teos-img-14.webp" alt="" width="525" height="600" loading="lazy" decoding="async" ></figure><figure class="mc-grid-item mc-image " data-figma-frame="Img 17"><img src="../../assets/mobile/figma_frames_v1540/teos-img-17.webp" alt="" width="525" height="600" loading="lazy" decoding="async" ></figure></div>
-<div class="mc-grid scroll-fade mf-block" data-figma-frame="Img 20 + Img 19" style="margin-top:8px"><figure class="mc-grid-item mc-image " data-figma-frame="Img 20"><img src="../../assets/mobile/figma_frames_v1540/teos-img-20.webp" alt="" width="525" height="588" loading="lazy" decoding="async" ></figure><figure class="mc-grid-item mc-image " data-figma-frame="Img 19"><img src="../../assets/mobile/figma_frames_v1540/teos-img-19.webp" alt="" width="525" height="588" loading="lazy" decoding="async" ></figure></div>
-<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 21" style="margin-top:8px"><img src="../../assets/mobile/figma_frames_v1540/teos-img-21.webp" alt="" width="1074" height="1188" loading="lazy" decoding="async" ></figure>
-<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 22" style="margin-top:8px"><img src="../../assets/mobile/figma_frames_v1540/teos-img-22.webp" alt="" width="1074" height="1191" loading="lazy" decoding="async" ></figure>
+<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 11" style="margin-top:50px"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201074%20714'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-11.webp" alt="" width="1074" height="714" loading="lazy" decoding="async" ></picture></figure>
+<div class="mc-grid scroll-fade mf-block" data-figma-frame="Img 6 + Img 7" style="margin-top:8px"><figure class="mc-grid-item mc-image " data-figma-frame="Img 6"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20525%20528'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-06.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></picture></figure><figure class="mc-grid-item mc-image " data-figma-frame="Img 7"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20525%20528'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-07.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></picture></figure></div>
+<div class="mc-grid scroll-fade mf-block" data-figma-frame="Img 9 + Img 8" style="margin-top:8px"><figure class="mc-grid-item mc-image " data-figma-frame="Img 9"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20525%20528'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-09.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></picture></figure><figure class="mc-grid-item mc-image " data-figma-frame="Img 8"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20525%20528'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-08.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></picture></figure></div>
+<div class="mc-grid scroll-fade mf-block" data-figma-frame="Img 12 + Img 13" style="margin-top:8px"><figure class="mc-grid-item mc-image " data-figma-frame="Img 12"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20525%20528'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-12.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></picture></figure><figure class="mc-grid-item mc-image " data-figma-frame="Img 13"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20525%20528'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-13.webp" alt="" width="525" height="528" loading="lazy" decoding="async" ></picture></figure></div>
+<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 16" style="margin-top:8px"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201074%201077'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-16.webp" alt="" width="1074" height="1077" loading="lazy" decoding="async" ></picture></figure>
+<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 18" style="margin-top:8px"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201074%20921'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-18.webp" alt="" width="1074" height="921" loading="lazy" decoding="async" ></picture></figure>
+<div class="mc-grid scroll-fade mf-block" data-figma-frame="Img 14 + Img 17" style="margin-top:8px"><figure class="mc-grid-item mc-image " data-figma-frame="Img 14"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20525%20600'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-14.webp" alt="" width="525" height="600" loading="lazy" decoding="async" ></picture></figure><figure class="mc-grid-item mc-image " data-figma-frame="Img 17"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20525%20600'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-17.webp" alt="" width="525" height="600" loading="lazy" decoding="async" ></picture></figure></div>
+<div class="mc-grid scroll-fade mf-block" data-figma-frame="Img 20 + Img 19" style="margin-top:8px"><figure class="mc-grid-item mc-image " data-figma-frame="Img 20"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20525%20588'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-20.webp" alt="" width="525" height="588" loading="lazy" decoding="async" ></picture></figure><figure class="mc-grid-item mc-image " data-figma-frame="Img 19"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20525%20588'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-19.webp" alt="" width="525" height="588" loading="lazy" decoding="async" ></picture></figure></div>
+<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 21" style="margin-top:8px"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201074%201188'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-21.webp" alt="" width="1074" height="1188" loading="lazy" decoding="async" ></picture></figure>
+<figure class="mc-media mc-image scroll-fade" data-figma-frame="Img 22" style="margin-top:8px"><picture style="display:contents"><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201074%201191'/%3E"><img src="../../assets/mobile/figma_frames_v1540/teos-img-22.webp" alt="" width="1074" height="1191" loading="lazy" decoding="async" ></picture></figure>
 <nav class="mc-footer" aria-label="Project navigation"><a href="../21-vek/" aria-label="Previous project">←  PREVIOUS</a><a href="../selected-campaigns-motion/" aria-label="Next project">NEXT  →</a></nav>
 </main>
 
@@ -172,5 +215,72 @@
       });
     })();
   </script>
+<script id="near-media-v1704">
+/* Load the original mobile artwork near the viewport. The real img/src stays
+   available on desktop, with JS off and in browsers without scripting queries. */
+(() => {
+  const phone = matchMedia('(max-width:760px)');
+  const home = document.body.classList.contains('page-home');
+  const pending = new Map();
+  for (const source of document.querySelectorAll('source[data-near]')) {
+    const img = source.parentNode.querySelector('img');
+    if (img) pending.set(img, source);
+  }
+  for (const video of document.querySelectorAll('video[data-poster]')) pending.set(video, null);
+  let observer;
+  function show(el) {
+    if (!pending.has(el)) return;
+    const source = pending.get(el);
+    pending.delete(el);
+    if (observer) observer.unobserve(el);
+    if (source) {
+      source.remove();
+      if (phone.matches) {
+        el.loading = 'eager';
+        if (el.decode) el.decode().catch(() => {});
+      }
+    } else {
+      el.poster = el.dataset.poster;
+      el.removeAttribute('data-poster');
+    }
+  }
+  if (!('IntersectionObserver' in window)) {
+    pending.forEach((value, el) => show(el));
+    return;
+  }
+  observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) show(entry.target);
+  }, {rootMargin:'900px 0px'});
+  // Some in-app browsers coalesce observer callbacks during a fast flick.
+  // Read only pending frames, then start nearby requests in a separate pass.
+  function checkVisible() {
+    if (!phone.matches || !pending.size) return;
+    const edge = innerHeight + 900;
+    const near = [];
+    for (const el of pending.keys()) {
+      const rect = el.getBoundingClientRect();
+      if (rect.width && rect.top <= edge && (rect.bottom >= -900 || (home && location.hash !== '#contact'))) near.push(el);
+    }
+    for (const el of near) show(el);
+    if (!pending.size) removeEventListener('scroll', checkVisible);
+  }
+  function watch() {
+    pending.forEach((source, el) => {
+      if (!phone.matches) {
+        if (!source) show(el);
+        else observer.unobserve(el);
+      } else {
+        observer.observe(el);
+      }
+    });
+    if (phone.matches && pending.size) {
+      addEventListener('scroll', checkVisible, {passive:true});
+    } else removeEventListener('scroll', checkVisible);
+  }
+  watch();
+  if (phone.addEventListener) phone.addEventListener('change', watch);
+  else phone.addListener(watch);
+})();
+</script>
 </body>
 </html>

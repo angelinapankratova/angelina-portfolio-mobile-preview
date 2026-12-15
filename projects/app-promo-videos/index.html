@@ -5,14 +5,57 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script src="../../assets/language-route-v1600.js?v=1700"></script>
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="App Promo Videos — a collection of motion design advertisements for mobile applications by Angelina Pankratova.">
-  <title>App Promo Videos — pankratova.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../../assets/styles.css?v=1405">
+  <meta name="description" content="Short videos use animated interfaces and typography to demonstrate how mobile photo editors, personalisation tools and entertainment apps work.">
+<title>App Promo Videos | Angelina Pankratova</title>
+<script>
+/* At mobile widths every font is local, including when a link opens inside an app. */
+(() => {
+  const desktop = matchMedia('(min-width:761px)');
+  function desktopFonts() {
+    if (!desktop.matches) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.media = desktop.media;
+    link.setAttribute('blocking','render');
+    link.href = 'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Funnel+Sans:wght@400;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@700&display=swap';
+    document.head.appendChild(link);
+    if (desktop.removeEventListener) desktop.removeEventListener('change', desktopFonts);
+    else desktop.removeListener(desktopFonts);
+  }
+  if (desktop.matches) desktopFonts();
+  else if (desktop.addEventListener) desktop.addEventListener('change', desktopFonts);
+  else desktop.addListener(desktopFonts);
+})();
+</script>
+<noscript><link rel="stylesheet" media="(min-width:761px)" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Funnel+Sans:wght@400;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Inter:wght@700&amp;display=swap"></noscript>
+<link rel="canonical" href="https://angelinapankratova.github.io/projects/app-promo-videos/">
+<link rel="alternate" hreflang="en" href="https://angelinapankratova.github.io/projects/app-promo-videos/">
+<link rel="alternate" hreflang="ru" href="https://angelinapankratova.github.io/ru/projects/app-promo-videos/">
+<link rel="alternate" hreflang="x-default" href="https://angelinapankratova.github.io/projects/app-promo-videos/">
+<link rel="icon" sizes="16x16 32x32 48x48" href="../../favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="../../assets/icons/Monogram.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/TouchIcon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Angelina Pankratova — Portfolio">
+<meta property="og:url" content="https://angelinapankratova.github.io/projects/app-promo-videos/">
+<meta property="og:title" content="App Promo Videos | Angelina Pankratova">
+<meta property="og:description" content="Short videos use animated interfaces and typography to demonstrate how mobile photo editors, personalisation tools and entertainment apps work.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://angelinapankratova.github.io/assets/share/Applications.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="App Promo Videos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="App Promo Videos | Angelina Pankratova">
+<meta name="twitter:description" content="Short videos use animated interfaces and typography to demonstrate how mobile photo editors, personalisation tools and entertainment apps work.">
+<meta name="twitter:image" content="https://angelinapankratova.github.io/assets/share/Applications.jpg">
+<meta name="twitter:image:alt" content="App Promo Videos">
+  <link rel="stylesheet" href="../../assets/styles.css?v=1704">
   <link rel="stylesheet" href="../../assets/app-promo-videos.css?v=1405">
   <script>document.documentElement.classList.add('js-motion')</script>
-  <script defer src="../../assets/final-cases-motion-v1540.js?v=1540"></script>
+  <script defer src="../../assets/final-cases-motion-v1540.js?v=1704"></script>
   <link rel="preload" href="../../assets/mobile/fonts/instrument-sans-500.woff2" as="font" type="font/woff2" crossorigin media="(max-width:760px)">
   <link rel="preload" href="../../assets/mobile/fonts/instrument-sans-700.woff2" as="font" type="font/woff2" crossorigin media="(max-width:760px)">
   <link rel="preload" href="../../assets/mobile/fonts/funnel-sans-700.woff2" as="font" type="font/woff2" crossorigin media="(max-width:760px)">
@@ -38,67 +81,67 @@
 
     <section class="ap-gallery" aria-label="Eleven mobile app advertising videos">
       <figure class="ap-video-frame ap-video-01 scroll-fade" data-figma-frame="1 Video" aria-label="App Promo Videos — Video 1">
-        <video data-src="../../assets/videos/app-promo-video-01.mp4" poster="../../assets/images/app-promo-video-01-poster.webp" playsinline preload="none" aria-label="Video 1 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-01.mp4" data-poster="../../assets/images/app-promo-video-01-poster.webp" playsinline preload="none" aria-label="Video 1 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
       </figure>
       <figure class="ap-video-frame ap-video-02 scroll-fade" data-figma-frame="2 Video" aria-label="App Promo Videos — Video 2">
-        <video data-src="../../assets/videos/app-promo-video-02.mp4" poster="../../assets/images/app-promo-video-02-poster.webp" playsinline preload="none" aria-label="Video 2 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-02.mp4" data-poster="../../assets/images/app-promo-video-02-poster.webp" playsinline preload="none" aria-label="Video 2 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 2">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
       </figure>
       <figure class="ap-video-frame ap-video-03 scroll-fade" data-figma-frame="3 Video" aria-label="App Promo Videos — Video 3">
-        <video data-src="../../assets/videos/app-promo-video-03.mp4" poster="../../assets/images/app-promo-video-03-poster.webp" playsinline preload="none" aria-label="Video 3 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-03.mp4" data-poster="../../assets/images/app-promo-video-03-poster.webp" playsinline preload="none" aria-label="Video 3 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 3">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
       </figure>
       <figure class="ap-video-frame ap-video-04 scroll-fade" data-figma-frame="4 Video" aria-label="App Promo Videos — Video 4">
-        <video data-src="../../assets/videos/app-promo-video-04.mp4?v=1541" poster="../../assets/images/app-promo-video-04-poster.webp" playsinline preload="none" aria-label="Video 4 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-04.mp4?v=1541" data-poster="../../assets/images/app-promo-video-04-poster.webp" playsinline preload="none" aria-label="Video 4 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 4">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
       </figure>
       <figure class="ap-video-frame ap-video-05 scroll-fade" data-figma-frame="5 Video" aria-label="App Promo Videos — Video 5">
-        <video data-src="../../assets/videos/app-promo-video-05.mp4" poster="../../assets/images/app-promo-video-05-poster.webp" playsinline preload="none" aria-label="Video 5 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-05.mp4" data-poster="../../assets/images/app-promo-video-05-poster.webp" playsinline preload="none" aria-label="Video 5 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 5">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
       </figure>
       <figure class="ap-video-frame ap-video-06 scroll-fade" data-figma-frame="6 Video" aria-label="App Promo Videos — Video 6">
-        <video data-src="../../assets/videos/app-promo-video-06.mp4" poster="../../assets/images/app-promo-video-06-poster.webp" playsinline preload="none" aria-label="Video 6 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-06.mp4" data-poster="../../assets/images/app-promo-video-06-poster.webp" playsinline preload="none" aria-label="Video 6 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 6">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
       </figure>
       <figure class="ap-video-frame ap-video-07 scroll-fade" data-figma-frame="7 Video" aria-label="App Promo Videos — Video 7">
-        <video data-src="../../assets/videos/app-promo-video-07.mp4" poster="../../assets/images/app-promo-video-07-poster.webp" playsinline preload="none" aria-label="Video 7 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-07.mp4" data-poster="../../assets/images/app-promo-video-07-poster.webp" playsinline preload="none" aria-label="Video 7 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 7">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
       </figure>
       <figure class="ap-video-frame ap-video-08 scroll-fade" data-figma-frame="8 Video" aria-label="App Promo Videos — Video 8">
-        <video data-src="../../assets/videos/app-promo-video-08.mp4" poster="../../assets/images/app-promo-video-08-poster.webp" playsinline preload="none" aria-label="Video 8 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-08.mp4" data-poster="../../assets/images/app-promo-video-08-poster.webp" playsinline preload="none" aria-label="Video 8 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 8">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
       </figure>
       <figure class="ap-video-frame ap-video-09 ap-wide scroll-fade" data-figma-frame="9 Video" aria-label="App Promo Videos — Video 9">
-        <video data-src="../../assets/videos/app-promo-video-09.mp4" poster="../../assets/images/app-promo-video-09-poster.webp" playsinline preload="none" aria-label="Video 9 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-09.mp4" data-poster="../../assets/images/app-promo-video-09-poster.webp" playsinline preload="none" aria-label="Video 9 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 9">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
       </figure>
       <figure class="ap-video-frame ap-video-10 ap-wide scroll-fade" data-figma-frame="10 Video" aria-label="App Promo Videos — Video 10">
-        <video data-src="../../assets/videos/app-promo-video-10.mp4" poster="../../assets/images/app-promo-video-10-poster.webp" playsinline preload="none" aria-label="Video 10 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-10.mp4" data-poster="../../assets/images/app-promo-video-10-poster.webp" playsinline preload="none" aria-label="Video 10 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 10">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
       </figure>
       <figure class="ap-video-frame ap-video-11 ap-wide scroll-fade" data-figma-frame="11 Video" aria-label="App Promo Videos — Video 11">
-        <video data-src="../../assets/videos/app-promo-video-11.mp4" poster="../../assets/images/app-promo-video-11-poster.webp" playsinline preload="none" aria-label="Video 11 — click Play to watch"></video>
+        <video data-src="../../assets/videos/app-promo-video-11.mp4" data-poster="../../assets/images/app-promo-video-11-poster.webp" playsinline preload="none" aria-label="Video 11 — click Play to watch"></video>
         <button class="ap-play" type="button" aria-label="Play video 11">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg>
         </button>
@@ -107,17 +150,17 @@
   </main>
 <main class="mobile-case mobile-case--apps" aria-label="App Promo Videos mobile project">
 <section class="mf-block mf-title mf-app-title" data-figma-frame="App Promo Videos" data-figma-height="335" style="margin-top:0px"><h1>App Promo Videos</h1><div class="mc-tags" aria-label="Project disciplines"><span class="mc-tag">Motion</span><span class="mc-tag">3D</span><span class="mc-tag">Generative AI</span></div><div class="mf-copy"><p>A collection of short-form promotional videos created for mobile applications across different categories, including photo editing, personalization, lifestyle, and entertainment.</p><p>The work focuses on communicating app features and benefits through dynamic motion design, animated interfaces, typography, and engaging visual transitions.</p></div></section>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="1 Video" style="margin-top:50px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-01.mp4" poster="../../assets/images/app-promo-video-01-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 1 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 1 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="2 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-02.mp4" poster="../../assets/images/app-promo-video-02-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 2 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 2 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="3 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-03.mp4" poster="../../assets/images/app-promo-video-03-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 3 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 3 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="4 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-04.mp4?v=1541" poster="../../assets/images/app-promo-video-04-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 4 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 4 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="5 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-05.mp4" poster="../../assets/images/app-promo-video-05-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 5 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 5 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="6 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-06.mp4" poster="../../assets/images/app-promo-video-06-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 6 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 6 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="7 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-07.mp4" poster="../../assets/images/app-promo-video-07-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 7 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 7 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="8 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-08.mp4" poster="../../assets/images/app-promo-video-08-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 8 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 8 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="9 Video" style="margin-top:8px;aspect-ratio:358/448"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-09.mp4" poster="../../assets/images/app-promo-video-09-poster.webp" playsinline preload="none" width="358" height="448" aria-label="Video 9 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 9 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="10 Video" style="margin-top:8px;aspect-ratio:358/448"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-10.mp4" poster="../../assets/images/app-promo-video-10-poster.webp" playsinline preload="none" width="358" height="448" aria-label="Video 10 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 10 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
-<figure class="mc-media mc-video scroll-fade" data-figma-frame="11 Video" style="margin-top:8px;aspect-ratio:358/448"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-11.mp4" poster="../../assets/images/app-promo-video-11-poster.webp" playsinline preload="none" width="358" height="448" aria-label="Video 11 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 11 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="1 Video" style="margin-top:50px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-01.mp4" data-poster="../../assets/images/app-promo-video-01-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 1 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 1 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="2 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-02.mp4" data-poster="../../assets/images/app-promo-video-02-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 2 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 2 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="3 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-03.mp4" data-poster="../../assets/images/app-promo-video-03-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 3 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 3 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="4 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-04.mp4?v=1541" data-poster="../../assets/images/app-promo-video-04-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 4 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 4 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="5 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-05.mp4" data-poster="../../assets/images/app-promo-video-05-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 5 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 5 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="6 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-06.mp4" data-poster="../../assets/images/app-promo-video-06-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 6 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 6 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="7 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-07.mp4" data-poster="../../assets/images/app-promo-video-07-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 7 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 7 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="8 Video" style="margin-top:8px;aspect-ratio:358/636"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-08.mp4" data-poster="../../assets/images/app-promo-video-08-poster.webp" playsinline preload="none" width="358" height="636" aria-label="Video 8 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 8 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="9 Video" style="margin-top:8px;aspect-ratio:358/448"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-09.mp4" data-poster="../../assets/images/app-promo-video-09-poster.webp" playsinline preload="none" width="358" height="448" aria-label="Video 9 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 9 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="10 Video" style="margin-top:8px;aspect-ratio:358/448"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-10.mp4" data-poster="../../assets/images/app-promo-video-10-poster.webp" playsinline preload="none" width="358" height="448" aria-label="Video 10 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 10 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
+<figure class="mc-media mc-video scroll-fade" data-figma-frame="11 Video" style="margin-top:8px;aspect-ratio:358/448"><video class="mc-video-element" data-mobile-manual="true" data-mobile-show-button-on-pause="true" data-mobile-src="../../assets/videos/app-promo-video-11.mp4" data-poster="../../assets/images/app-promo-video-11-poster.webp" playsinline preload="none" width="358" height="448" aria-label="Video 11 — click Play to watch"></video><button class="main-film-play" type="button" aria-label="Play 11 Video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg></button></figure>
 <nav class="mc-footer" aria-label="Project navigation"><a href="../selected-campaigns-motion/" aria-label="Previous project">←  PREVIOUS</a><a href="../chuh-matcha/" aria-label="Next project">NEXT  →</a></nav>
 </main>
 
@@ -156,5 +199,72 @@
       });
     })();
   </script>
+<script id="near-media-v1704">
+/* Load the original mobile artwork near the viewport. The real img/src stays
+   available on desktop, with JS off and in browsers without scripting queries. */
+(() => {
+  const phone = matchMedia('(max-width:760px)');
+  const home = document.body.classList.contains('page-home');
+  const pending = new Map();
+  for (const source of document.querySelectorAll('source[data-near]')) {
+    const img = source.parentNode.querySelector('img');
+    if (img) pending.set(img, source);
+  }
+  for (const video of document.querySelectorAll('video[data-poster]')) pending.set(video, null);
+  let observer;
+  function show(el) {
+    if (!pending.has(el)) return;
+    const source = pending.get(el);
+    pending.delete(el);
+    if (observer) observer.unobserve(el);
+    if (source) {
+      source.remove();
+      if (phone.matches) {
+        el.loading = 'eager';
+        if (el.decode) el.decode().catch(() => {});
+      }
+    } else {
+      el.poster = el.dataset.poster;
+      el.removeAttribute('data-poster');
+    }
+  }
+  if (!('IntersectionObserver' in window)) {
+    pending.forEach((value, el) => show(el));
+    return;
+  }
+  observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) show(entry.target);
+  }, {rootMargin:'900px 0px'});
+  // Some in-app browsers coalesce observer callbacks during a fast flick.
+  // Read only pending frames, then start nearby requests in a separate pass.
+  function checkVisible() {
+    if (!phone.matches || !pending.size) return;
+    const edge = innerHeight + 900;
+    const near = [];
+    for (const el of pending.keys()) {
+      const rect = el.getBoundingClientRect();
+      if (rect.width && rect.top <= edge && (rect.bottom >= -900 || (home && location.hash !== '#contact'))) near.push(el);
+    }
+    for (const el of near) show(el);
+    if (!pending.size) removeEventListener('scroll', checkVisible);
+  }
+  function watch() {
+    pending.forEach((source, el) => {
+      if (!phone.matches) {
+        if (!source) show(el);
+        else observer.unobserve(el);
+      } else {
+        observer.observe(el);
+      }
+    });
+    if (phone.matches && pending.size) {
+      addEventListener('scroll', checkVisible, {passive:true});
+    } else removeEventListener('scroll', checkVisible);
+  }
+  watch();
+  if (phone.addEventListener) phone.addEventListener('change', watch);
+  else phone.addListener(watch);
+})();
+</script>
 </body>
 </html>

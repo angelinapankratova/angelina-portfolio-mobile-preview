@@ -14,24 +14,7 @@
     isNewMobileCase ? Boolean(video.closest('.mobile-case')) : !video.closest('.mobile-case')
   );
 
-  // Start fetching and decoding lossless mobile case images before they enter the viewport.
-  // The original 3x WebP files remain untouched; this only changes loading priority.
-  if (mobileCase && 'IntersectionObserver' in window) {
-    const caseImages = Array.from(document.querySelectorAll('.mobile-case img[loading="lazy"]'));
-    if (caseImages.length) {
-      const imagePrefetchObserver = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const image = entry.target;
-          image.fetchPriority = 'low';
-          image.loading = 'eager';
-          if (typeof image.decode === 'function') image.decode().catch(() => {});
-          imagePrefetchObserver.unobserve(image);
-        }
-      }, { rootMargin: '900px 0px', threshold: 0.01 });
-      caseImages.forEach(image => imagePrefetchObserver.observe(image));
-    }
-  }
+  // Gallery images and posters are observed together at the end of the document.
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (v) => { const t = clamp(v); return t*t*(3-2*t); };
 
@@ -201,9 +184,12 @@
 
         if (activeMobileVideo) {
           prepareMobileVideo(activeMobileVideo, 'auto');
-          const playPromise = activeMobileVideo.play();
+          const requestedVideo = activeMobileVideo;
+          const playPromise = requestedVideo.play();
           if (playPromise && playPromise.catch) {
-            playPromise.catch(() => { activeMobileVideo.controls = true; });
+            playPromise.catch(error => {
+              if (requestedVideo === activeMobileVideo && error?.name !== 'AbortError') requestedVideo.controls = true;
+            });
           }
         }
 
@@ -213,7 +199,7 @@
         const upcomingVideos = loopVideos.slice(activeIndex + 1).filter(video => {
           if (video.dataset.mobileLoaded === 'true') return false;
           const rect = video.getBoundingClientRect();
-          return rect.bottom > -vh && rect.top < vh * 4.5;
+          return rect.width > 0 && rect.bottom > -vh && rect.top < vh + 900;
         });
         const upcomingAnimations = upcomingVideos
           .filter(video => video.classList.contains('mc-gif-video'))

@@ -1,7 +1,7 @@
 /* Angelina Pankratova Portfolio — sourced from Portfolio(1).fig, exported 26 Nov 2026.
    Desktop composition: 1920px; content margins 76px.
    Do not change these design tokens without updating the Figma source. */
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Funnel+Sans:wght@400;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@700&display=swap');
+/* Desktop fonts are requested by the page head only at desktop widths. */
 
 :root {
   --ink: #333333;

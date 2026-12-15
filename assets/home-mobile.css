@@ -1,7 +1,7 @@
 /* Mobile homepage only. Geometry and artwork: 01 Mobile.fig; header updated
    from 01 Header.fig. Contact keeps the requested 16px on both sides.
    This sheet is loaded only at widths <=760px. Desktop files are unchanged. */
-@import url('mobile/fonts/mobile-fonts.css');
+/* The same local faces are linked directly in the page head. */
 @font-face {
   font-family:'Angelina Mobile Inter';
   src:url('mobile/fonts/InterBold.ttf') format('truetype');

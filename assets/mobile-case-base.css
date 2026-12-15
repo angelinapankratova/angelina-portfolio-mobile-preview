@@ -1,13 +1,4 @@
 /* ANGELINA mobile case base — v1.5.2-preview-2 */
-/* Txt Plushki Mobile is specified for tags; its font file must be supplied separately. */
-@font-face {
-  font-family: "Txt Plushki Mobile";
-  src: url("./mobile/fonts/txt-plushki-mobile.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 @font-face {
   font-family: "Instrument Sans Mobile";
   src: url("./mobile/fonts/instrument-sans-500.woff2") format("woff2");
