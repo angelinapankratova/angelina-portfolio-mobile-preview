@@ -147,6 +147,7 @@
     if (started || !mq.matches) return;
     started = true;
     const sheet = document.createElement('link');
+    sheet.id = 'photo-styles-v1706';
     sheet.rel = 'stylesheet';
     sheet.media = mq.media;
     sheet.href = '../assets/mobile/paint-v1705/home.css';
@@ -157,6 +158,19 @@
   start();
 })();
 </script>
+<style id="photo-transition-v1706" media="(max-width:760px)">
+  .mc-image[data-photo-still] { position:relative; }
+  [data-photo-still]::after {
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    border-radius:inherit; background:var(--photo-still) center / 100% 100% no-repeat;
+    opacity:1; transition:opacity 180ms ease-out;
+  }
+  .project-visual[data-photo-still]::after { background-size:cover; }
+  [data-photo-still="leaving"]::after { opacity:0; }
+  @media (prefers-reduced-motion:reduce) {
+    [data-photo-still]::after { transition:none; }
+  }
+</style>
 </head>
 <body class="page-home" id="top">
 <!-- Header: dimensions, order and icon shapes based on Portfolio(1).fig -->
@@ -320,7 +334,7 @@
 <nav aria-label="Язык сайта" class="desktop-language-switcher" data-desktop-language-switcher="">
 <a aria-label="English" data-language-choice="en" href="../?lang=en" hreflang="en" lang="en">EN</a><a aria-current="true" aria-label="Русский" data-language-choice="ru" href="./?lang=ru" hreflang="ru" lang="ru">RU</a>
 </nav>
-<script id="near-media-v1705">
+<script id="near-media-v1706">
 /* Mobile artwork. The CSS first paint is underneath the original, never its
    replacement. The original picture and src work without JavaScript as well. */
 (() => {
@@ -336,12 +350,73 @@
   function schedule() {
     if (phone.matches && pending.size && !frame) frame = requestAnimationFrame(checkVisible);
   }
-  function finish(img) {
-    if (!img.complete || !img.naturalWidth || !img.currentSrc || img.currentSrc.startsWith('data:')) return;
-    if (pending.has(img) && img.parentNode.querySelector('source[data-near]')) return;
-    img.removeAttribute('data-paint');
-    if (active.delete(img)) schedule();
+  // Preserve the lightweight frame on its own layer. WebKit can paint a
+  // large WebP in strips, and "load" is not a guarantee of a painted frame.
+  const layers = new WeakMap(), settling = new WeakMap();
+  const lowMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function holdFrames() {
+    if (!phone.matches) return;
+    const items = [];
+    for (const img of document.querySelectorAll('img[data-paint]')) {
+      if (layers.has(img) || settling.has(img)) continue;
+      if (img.complete && img.naturalWidth && img.currentSrc && !img.currentSrc.startsWith('data:')) continue;
+      const frame = img.closest('a.project-visual,figure.mc-image,figure.nv-mobile-image,figure.gallery-image');
+      // Transparent cutouts in Jecole share one frame; retain their own background.
+      if (!frame) continue;
+      const image = getComputedStyle(img).backgroundImage;
+      if (image && image !== 'none') items.push({img, frame, image});
+    }
+    for (const {img,frame,image} of items) {
+      frame.style.setProperty('--photo-still',image);
+      frame.setAttribute('data-photo-still','hold');
+      layers.set(img,frame);
+    }
   }
+  function release(img) {
+    const frame = layers.get(img);
+    if (!frame) return;
+    layers.delete(img);
+    const clear = () => {
+      frame.removeAttribute('data-photo-still');
+      frame.style.removeProperty('--photo-still');
+    };
+    if (!phone.matches || lowMotion.matches || document.hidden) { clear(); return; }
+    // Fade just the still, never the underlying photograph or its container.
+    frame.setAttribute('data-photo-still','leaving');
+    setTimeout(clear, 270);
+  }
+  function afterPaint(fn) {
+    requestAnimationFrame(() => requestAnimationFrame(fn));
+  }
+  function finish(img) {
+    const src = img.currentSrc;
+    if (!img.complete || !img.naturalWidth || !src || src.startsWith('data:')) return;
+    if (pending.has(img) && img.parentNode.querySelector('source[data-near]')) return;
+    if (active.delete(img)) schedule();
+    if (!img.hasAttribute('data-paint') || settling.get(img) === src) return;
+    if (!phone.matches) {
+      img.removeAttribute('data-paint');
+      release(img);
+      return;
+    }
+    settling.set(img,src);
+    const ready = () => afterPaint(() => {
+      if (settling.get(img) !== src) return;
+      settling.delete(img);
+      if (img.currentSrc !== src || !img.complete || !img.naturalWidth) return;
+      img.removeAttribute('data-paint');
+      // Let the composited original paint under the still before the handoff.
+      if (layers.has(img)) afterPaint(() => release(img));
+    });
+    if (typeof img.decode !== 'function') { ready(); return; }
+    img.decode().then(ready, () => {
+      if (img.currentSrc === src && img.complete && img.naturalWidth) ready();
+      else if (settling.get(img) === src) settling.delete(img);
+    });
+  }
+  document.addEventListener('load', event => {
+    if (event.target.id === 'photo-styles-v1706') holdFrames();
+  }, true);
   for (const img of document.querySelectorAll('img[data-paint]')) {
     if (!home && !pending.has(img) && phone.matches) active.add(img);
     img.addEventListener('load', () => finish(img));
@@ -381,7 +456,7 @@
       }
       source.remove();
       if (phone.matches) {
-        if (el.decode) el.decode().then(() => finish(el), () => {});
+        if (!el.hasAttribute('data-paint') && el.decode) el.decode().catch(() => {});
         finish(el);
       }
     } else {
@@ -435,6 +510,7 @@
       pending.forEach((source, el) => { if (!source) show(el, false); });
       return;
     }
+    holdFrames();
     if (observer) pending.forEach((source, el) => observer.observe(el));
     if (pending.size) addEventListener('scroll', home ? checkVisible : schedule, {passive:true});
     checkVisible();
