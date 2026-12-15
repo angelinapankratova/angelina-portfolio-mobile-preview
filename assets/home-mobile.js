@@ -215,6 +215,28 @@
       }
     }
 
+    // If an embedded browser delays IntersectionObserver, do not leave a
+    // photograph or its label invisible. Reuse the same animation and order.
+    let backup = 0;
+    function checkMobileReveal() {
+      backup = 0;
+      if (!mobile.matches || reducedMotion.matches || document.hidden ||
+          !document.body.classList.contains('mobile-scroll-active')) return;
+      const inView = targets.filter(el => {
+        if (seen.has(el)) return false;
+        const r = el.getBoundingClientRect();
+        return r.width && Math.min(innerHeight - 32, r.bottom) - Math.max(0, r.top) >= r.height * .01;
+      });
+      inView.forEach((el,i) => reveal(el,Math.min(i*65,130)));
+    }
+    function ensureMobileReveal() {
+      if (mobile.matches && !backup) backup = setTimeout(checkMobileReveal,120);
+    }
+    window.addEventListener('scroll', ensureMobileReveal, {passive:true});
+    window.addEventListener('resize', ensureMobileReveal, {passive:true});
+    window.addEventListener('pageshow', ensureMobileReveal);
+    document.addEventListener('visibilitychange', ensureMobileReveal);
+
     document.addEventListener('focusin', event => {
       if (!document.body.classList.contains('mobile-scroll-active')) return;
       const target = event.target.closest?.('.mobile-scroll-item');

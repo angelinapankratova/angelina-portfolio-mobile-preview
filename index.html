@@ -85,7 +85,7 @@
   </style>
   <script>document.documentElement.classList.add("js-motion")</script>
   <script defer src="assets/home-motion.js?v=1405"></script>
-  <script defer src="assets/home-mobile.js?v=1700"></script>
+  <script defer src="assets/home-mobile.js?v=1705"></script>
   <link rel="stylesheet" href="assets/language-switcher-v1600.css">
   <script defer src="assets/language-switcher-v1600.js"></script>
 <style id="mobile-wordmark-v1701" media="(max-width:760px)">
@@ -99,6 +99,24 @@
 }
 .page-home .brand {font-family:'Angelina Wordmark','Angelina Mobile Archivo','Archivo Black',sans-serif;}
 </style>
+<script id="mobile-paint-v1705">
+(() => {
+  const mq = matchMedia('(max-width:760px)');
+  let started = false;
+  function start() {
+    if (started || !mq.matches) return;
+    started = true;
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.media = mq.media;
+    sheet.href = 'assets/mobile/paint-v1705/home.css';
+    document.head.appendChild(sheet);
+  }
+  if (mq.addEventListener) mq.addEventListener('change', start);
+  else mq.addListener(start);
+  start();
+})();
+</script>
 </head>
 <body class="page-home" id="top">
   <!-- Header: dimensions, order and icon shapes based on Portfolio(1).fig -->
@@ -181,7 +199,7 @@
         <p>An animated film created for CHUH Matcha’s Pentawards entry, exploring the creation and evolution of its packaging design. The packaging was shortlisted at Pentawards&nbsp;2026.</p>
       </div>
       <a class="featured-visual project-visual visual-scroll" href="projects/chuh-matcha/" aria-label="View CHUH Matcha project">
-        <picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Matcha.webp?v=1405" type="image/webp"><img src="assets/images/chuh-home.webp" alt="CHUH Matcha packaging in blue 3D product composition" width="1920" height="1080"></picture>
+        <picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Matcha.webp?v=1405" type="image/webp"><img data-paint="0" src="assets/images/chuh-home.webp" alt="CHUH Matcha packaging in blue 3D product composition" width="1920" height="1080"></picture>
         <span class="hover-view" aria-hidden="true">View</span>
       </a>
     </section>
@@ -194,7 +212,7 @@
         <p><span class="home-desktop-copy">3D key visuals created for NOVABEV Group’s Myagkov and Nostradamus brands, reflecting each brand’s character through expressive imagery and contemporary CGI.</span><span class="home-mobile-copy">A series of key visuals developed for NOVABEV Group’s spirits brands Nostradamus and Myagkov. Each creative direction explores a different aspect of its brand’s identity, creating a distinctive visual world through expressive imagery, composition, and atmosphere.</span></p>
       </div>
       <a class="featured-visual project-visual visual-scroll" href="projects/novabev-group/" aria-label="View NOVABEV Group project">
-        <picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Vodka.webp?v=1405" type="image/webp"><img src="assets/images/novabev-cover.webp" alt="Nostradamus and Myagkov — CGI key visuals for NOVABEV Group" width="2352" height="1950"></picture>
+        <picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Vodka.webp?v=1405" type="image/webp"><img data-paint="1" src="assets/images/novabev-cover.webp" alt="Nostradamus and Myagkov — CGI key visuals for NOVABEV Group" width="2352" height="1950"></picture>
         <span class="hover-view" aria-hidden="true">View</span>
       </a>
     </section>
@@ -205,41 +223,41 @@
         <div class="other-row other-row-small-large scroll-fade">
           <article class="grid-project grid-project-small">
             <div class="grid-meta"><h3><a href="projects/paritetbank/">Paritetbank</a></h3><span class="home-desktop-copy">3D · Key visuals · Digital Content · Motion · Visual Identity</span><span class="home-mobile-copy">3D <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Key visuals <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Digital Content <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Motion <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Visual Identity</span></div>
-            <a class="grid-media project-visual visual-scroll paritetbank-cover" href="projects/paritetbank/" aria-label="View Paritetbank project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Banking.webp?v=1405" type="image/webp"><img src="assets/images/paritetbank-img-08.webp" alt="Paritetbank 3D campaign visual for mobile banking" width="1920" height="1080" ></picture><span class="hover-view" aria-hidden="true">View</span></a>
+            <a class="grid-media project-visual visual-scroll paritetbank-cover" href="projects/paritetbank/" aria-label="View Paritetbank project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Banking.webp?v=1405" type="image/webp"><img data-paint="2" src="assets/images/paritetbank-img-08.webp" alt="Paritetbank 3D campaign visual for mobile banking" width="1920" height="1080" ></picture><span class="hover-view" aria-hidden="true">View</span></a>
           </article>
           <article class="grid-project grid-project-large">
             <div class="grid-meta"><h3><a href="projects/bonfesto/">Bonfesto</a></h3><span class="home-desktop-copy">3D · Key visuals · Motion · Generative AI</span><span class="home-mobile-copy">3D <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Key visuals <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Motion <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Generative AI</span></div>
-            <a class="grid-media project-visual visual-scroll" href="projects/bonfesto/" aria-label="View Bonfesto project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Mozzarella.webp?v=1405" type="image/webp"><img src="assets/images/bonfesto-cover.webp" alt="Bonfesto Christmas packaging in a snowy winter setting" width="1920" height="1080" loading="lazy"></picture><span class="hover-view">View</span></a>
+            <a class="grid-media project-visual visual-scroll" href="projects/bonfesto/" aria-label="View Bonfesto project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Mozzarella.webp?v=1405" type="image/webp"><img data-paint="3" src="assets/images/bonfesto-cover.webp" alt="Bonfesto Christmas packaging in a snowy winter setting" width="1920" height="1080" loading="lazy"></picture><span class="hover-view">View</span></a>
           </article>
         </div>
         <div class="other-row other-row-large-small scroll-fade">
           <article class="grid-project grid-project-large">
             <div class="grid-meta"><h3><a href="projects/ryki/">Ryki</a></h3><span class="home-desktop-copy">Visual Content · Generative AI · Motion</span><span class="home-mobile-copy">Visual Content <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Generative AI  <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Motion</span></div>
-            <a class="grid-media project-visual visual-scroll" href="projects/ryki/" aria-label="View Ryki project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Cheese.webp?v=1405" type="image/webp"><img src="assets/images/ryki-cover.webp" alt="Ryki cheese products with farmers in a countryside setting" width="1920" height="1286" loading="lazy"></picture><span class="hover-view">View</span></a>
+            <a class="grid-media project-visual visual-scroll" href="projects/ryki/" aria-label="View Ryki project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Cheese.webp?v=1405" type="image/webp"><img data-paint="4" src="assets/images/ryki-cover.webp" alt="Ryki cheese products with farmers in a countryside setting" width="1920" height="1286" loading="lazy"></picture><span class="hover-view">View</span></a>
           </article>
           <article class="grid-project grid-project-small">
             <div class="grid-meta"><h3><a href="projects/jecole/">Jecole</a></h3><span class="home-desktop-copy">Key visuals · 3D · Generative AI</span><span class="home-mobile-copy">Key visuals <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> 3D <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Generative AI</span></div>
-            <a class="grid-media project-visual visual-scroll" href="projects/jecole/" aria-label="View Jecole project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Cream.webp?v=1405" type="image/webp"><img src="assets/images/jecole-cover.webp" alt="Jecol cream visual on a warm desert texture" width="1100" height="1010" loading="lazy"></picture><span class="hover-view">View</span></a>
+            <a class="grid-media project-visual visual-scroll" href="projects/jecole/" aria-label="View Jecole project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Cream.webp?v=1405" type="image/webp"><img data-paint="5" src="assets/images/jecole-cover.webp" alt="Jecol cream visual on a warm desert texture" width="1100" height="1010" loading="lazy"></picture><span class="hover-view">View</span></a>
           </article>
         </div>
         <div class="other-row other-row-small-large scroll-fade">
           <article class="grid-project grid-project-small">
             <div class="grid-meta"><h3><a href="projects/21-vek/">21 vek</a></h3><span class="home-desktop-copy">Key visuals · Digital Content · Motion · 3D · Generative AI</span><span class="home-mobile-copy">Key visuals <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Digital Content <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Motion <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> 3D <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Generative AI</span></div>
-            <a class="grid-media project-visual visual-scroll" href="projects/21-vek/" aria-label="View 21 vek project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Christmas.webp?v=1405" type="image/webp"><img src="assets/images/21vek-cover.webp" alt="21 vek Christmas scene with a furnished house and forklift" width="1464" height="1346" loading="lazy"></picture><span class="hover-view">View</span></a>
+            <a class="grid-media project-visual visual-scroll" href="projects/21-vek/" aria-label="View 21 vek project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Christmas.webp?v=1405" type="image/webp"><img data-paint="6" src="assets/images/21vek-cover.webp" alt="21 vek Christmas scene with a furnished house and forklift" width="1464" height="1346" loading="lazy"></picture><span class="hover-view">View</span></a>
           </article>
           <article class="grid-project grid-project-large">
             <div class="grid-meta"><h3><a href="projects/teos-pro/">TEOS Pro</a></h3><span class="home-desktop-copy">Key visuals · Motion · 3D · Generative AI</span><span class="home-mobile-copy">Key visuals <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Motion <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> 3D <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Generative AI</span></div>
-            <a class="grid-media project-visual visual-scroll teos-pro-home-cover" href="projects/teos-pro/" aria-label="View TEOS Pro project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Protein.webp?v=1405" type="image/webp"><img src="assets/images/teos-pro-cover.webp?v=1385" alt="TEOS PRO high-protein drink with a tennis athlete" width="2560" height="1280" style="object-position:100% center" loading="eager" fetchpriority="high" decoding="async"></picture><span class="hover-view">View</span></a>
+            <a class="grid-media project-visual visual-scroll teos-pro-home-cover" href="projects/teos-pro/" aria-label="View TEOS Pro project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Protein.webp?v=1405" type="image/webp"><img data-paint="7" src="assets/images/teos-pro-cover.webp?v=1385" alt="TEOS PRO high-protein drink with a tennis athlete" width="2560" height="1280" style="object-position:100% center" loading="eager" fetchpriority="high" decoding="async"></picture><span class="hover-view">View</span></a>
           </article>
         </div>
         <div class="other-row other-row-large-small scroll-fade">
           <article class="grid-project grid-project-large">
             <div class="grid-meta"><h3><a href="projects/selected-campaigns-motion/">Selected Campaigns <span class="sc-ampersand">&amp;</span> Motion</a></h3><span class="home-desktop-copy">Key visuals · Motion · Digital Content · 3D · Generative AI</span><span class="home-mobile-copy">Key visuals <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Motion <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Digital Content <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> 3D <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Generative AI</span></div>
-            <a class="grid-media project-visual visual-scroll" href="projects/selected-campaigns-motion/" aria-label="View Selected Campaigns &amp; Motion project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Campaigns.webp?v=1405" type="image/webp"><img src="assets/images/selected-campaigns-cover.webp" alt="Selected campaigns collage of advertising visuals and motion design work" width="1028" height="673" loading="lazy" decoding="async"></picture><span class="hover-view">View</span></a>
+            <a class="grid-media project-visual visual-scroll" href="projects/selected-campaigns-motion/" aria-label="View Selected Campaigns &amp; Motion project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Campaigns.webp?v=1405" type="image/webp"><img data-paint="8" src="assets/images/selected-campaigns-cover.webp" alt="Selected campaigns collage of advertising visuals and motion design work" width="1028" height="673" loading="lazy" decoding="async"></picture><span class="hover-view">View</span></a>
           </article>
           <article class="grid-project grid-project-small">
             <div class="grid-meta"><h3><a href="projects/app-promo-videos/">App Promo Videos</a></h3><span class="home-desktop-copy">Motion · 3D · Generative AI</span><span class="home-mobile-copy">Motion <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> 3D <svg class="mobile-category-separator" viewBox="0 -1 .284 1" width=".284em" height="1em" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M.051 -.453H.233V-.271H.051ZM.088 -.416V-.308H.196V-.416Z"/></svg> Generative AI</span></div>
-            <a class="grid-media project-visual visual-scroll" href="projects/app-promo-videos/" aria-label="View App Promo Videos project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Application.webp?v=1405" type="image/webp"><img src="assets/images/app-promo-cover.webp?v=1387" alt="Angled smartphone with a mobile application interface on a grey background" width="2560" height="1792" loading="eager" decoding="async"></picture><span class="hover-view">View</span></a>
+            <a class="grid-media project-visual visual-scroll" href="projects/app-promo-videos/" aria-label="View App Promo Videos project"><picture><source data-near media="(max-width:760px) and (scripting:enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E"><source media="(max-width:760px)" srcset="assets/mobile/Application.webp?v=1405" type="image/webp"><img data-paint="9" src="assets/images/app-promo-cover.webp?v=1387" alt="Angled smartphone with a mobile application interface on a grey background" width="2560" height="1792" loading="eager" decoding="async"></picture><span class="hover-view">View</span></a>
           </article>
         </div>
       </div>
@@ -272,71 +290,132 @@
   <nav class="desktop-language-switcher" aria-label="Website language" data-desktop-language-switcher>
     <a href="./?lang=en" data-language-choice="en" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="ru/?lang=ru" data-language-choice="ru" lang="ru" hreflang="ru" aria-label="Русский">RU</a>
   </nav>
-<script id="near-media-v1704">
-/* Load the original mobile artwork near the viewport. The real img/src stays
-   available on desktop, with JS off and in browsers without scripting queries. */
+<script id="near-media-v1705">
+/* Mobile artwork. The CSS first paint is underneath the original, never its
+   replacement. The original picture and src work without JavaScript as well. */
 (() => {
   const phone = matchMedia('(max-width:760px)');
   const home = document.body.classList.contains('page-home');
-  const pending = new Map();
+  const pending = new Map(), visited = new Set(), active = new Set(), retries = new WeakSet();
   for (const source of document.querySelectorAll('source[data-near]')) {
     const img = source.parentNode.querySelector('img');
     if (img) pending.set(img, source);
   }
   for (const video of document.querySelectorAll('video[data-poster]')) pending.set(video, null);
-  let observer;
-  function show(el) {
+  let observer, frame = 0;
+  function schedule() {
+    if (phone.matches && pending.size && !frame) frame = requestAnimationFrame(checkVisible);
+  }
+  function finish(img) {
+    if (!img.complete || !img.naturalWidth || !img.currentSrc || img.currentSrc.startsWith('data:')) return;
+    if (pending.has(img) && img.parentNode.querySelector('source[data-near]')) return;
+    img.removeAttribute('data-paint');
+    if (active.delete(img)) schedule();
+  }
+  for (const img of document.querySelectorAll('img[data-paint]')) {
+    if (!home && !pending.has(img) && phone.matches) active.add(img);
+    img.addEventListener('load', () => finish(img));
+    function onFailure() {
+      if (active.delete(img)) schedule();
+      if (!phone.matches || pending.has(img) || retries.has(img)) return;
+      retries.add(img);
+      // A repeated src can reuse the failed response. Retry just once on
+      // the selected mobile source, leaving the desktop fallback unchanged.
+      const again = () => {
+        if (!phone.matches || !img.hasAttribute('data-paint')) return;
+        const selected = home && img.parentNode.querySelector('source[type="image/webp"]');
+        const item = selected || img;
+        const attr = selected ? 'srcset' : 'src';
+        const url = new URL(item.getAttribute(attr), document.baseURI);
+        url.searchParams.set('retry', '1');
+        item.setAttribute(attr, url.href);
+      };
+      if (navigator.onLine === false) addEventListener('online', again, {once:true});
+      else setTimeout(again, 1100);
+    }
+    img.addEventListener('error', onFailure);
+    if (img.complete && !img.naturalWidth && !pending.has(img)) onFailure();
+    finish(img);
+  }
+  function show(el, visible) {
     if (!pending.has(el)) return;
     const source = pending.get(el);
     pending.delete(el);
+    visited.delete(el);
     if (observer) observer.unobserve(el);
     if (source) {
+      if (phone.matches) {
+        if (!home && el.hasAttribute('data-paint')) active.add(el);
+        el.fetchPriority = visible ? 'high' : 'low';
+        el.loading = 'eager';
+      }
       source.remove();
       if (phone.matches) {
-        el.loading = 'eager';
-        if (el.decode) el.decode().catch(() => {});
+        if (el.decode) el.decode().then(() => finish(el), () => {});
+        finish(el);
       }
     } else {
       el.poster = el.dataset.poster;
       el.removeAttribute('data-poster');
     }
   }
-  if (!('IntersectionObserver' in window)) {
-    pending.forEach((value, el) => show(el));
-    return;
-  }
-  observer = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) show(entry.target);
-  }, {rootMargin:'900px 0px'});
-  // Some in-app browsers coalesce observer callbacks during a fast flick.
-  // Read only pending frames, then start nearby requests in a separate pass.
+  // Start with the visible frames. Keep idle bandwidth for the next 900 px,
+  // and do not queue an entire gallery after a jump to the bottom.
   function checkVisible() {
+    frame = 0;
     if (!phone.matches || !pending.size) return;
-    const edge = innerHeight + 900;
-    const near = [];
+    const vh = innerHeight, near = [];
     for (const el of pending.keys()) {
-      const rect = el.getBoundingClientRect();
-      if (rect.width && rect.top <= edge && (rect.bottom >= -900 || (home && location.hash !== '#contact'))) near.push(el);
+      const r = el.getBoundingClientRect();
+      if (!r.width) continue;
+      const exposed = Math.min(vh, r.bottom) - Math.max(0, r.top);
+      if (exposed > 0) visited.add(el);
+      if (!visited.has(el) && (r.top > vh + 900 || r.bottom < -900)) continue;
+      const gap = Math.max(0, r.top - vh, -r.bottom);
+      near.push({el, gap, exposed});
     }
-    for (const el of near) show(el);
-    if (!pending.size) removeEventListener('scroll', checkVisible);
+    near.sort((a,b) => a.gap - b.gap);
+    let reading = false;
+    for (const img of active) {
+      const r = img.getBoundingClientRect();
+      if (Math.min(vh, r.bottom) - Math.max(0, r.top) >= 90) reading = true;
+    }
+    for (const {el,gap,exposed} of near) {
+      const photo = !home && el.tagName === 'IMG' && el.hasAttribute('data-paint');
+      if (photo && active.size && (active.size >= 2 || (reading && exposed < 90))) continue;
+      show(el, gap === 0);
+      if (photo && exposed >= 90) reading = true;
+    }
+    if (!pending.size) removeEventListener('scroll', home ? checkVisible : schedule);
+  }
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting && pending.has(e.target) && e.boundingClientRect.width &&
+            e.boundingClientRect.bottom > 0 && e.boundingClientRect.top < innerHeight)
+          visited.add(e.target);
+      }
+      schedule();
+    }, {rootMargin:'900px 0px'});
   }
   function watch() {
-    pending.forEach((source, el) => {
-      if (!phone.matches) {
-        if (!source) show(el);
-        else observer.unobserve(el);
-      } else {
-        observer.observe(el);
-      }
-    });
-    if (phone.matches && pending.size) {
-      addEventListener('scroll', checkVisible, {passive:true});
-    } else removeEventListener('scroll', checkVisible);
+    if (!phone.matches) {
+      if (observer) observer.disconnect();
+      removeEventListener('scroll', home ? checkVisible : schedule);
+      pending.forEach((source, el) => { if (!source) show(el, false); });
+      return;
+    }
+    if (observer) pending.forEach((source, el) => observer.observe(el));
+    if (pending.size) addEventListener('scroll', home ? checkVisible : schedule, {passive:true});
+    checkVisible();
   }
-  watch();
+  // In-app browsers can suspend observers while switching between apps.
+  addEventListener('resize', schedule, {passive:true});
+  addEventListener('pageshow', schedule);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
   if (phone.addEventListener) phone.addEventListener('change', watch);
   else phone.addListener(watch);
+  watch();
 })();
 </script>
 </body>
