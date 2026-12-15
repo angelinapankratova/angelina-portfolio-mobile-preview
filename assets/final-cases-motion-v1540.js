@@ -5,7 +5,9 @@
   const header = document.querySelector('#site-header');
   const hero = document.querySelector('#hero-scroll-content');
   const fadeSections = Array.from(document.querySelectorAll('.scroll-fade'));
-  const mobileViewport = matchMedia('(max-width:760px)').matches;
+  const viewport = matchMedia('(max-width:760px)');
+  const mobileViewport = viewport.matches;
+  const responsive = document.currentScript?.hasAttribute('data-responsive-gallery');
   const isNewMobileCase = mobileViewport &&
     document.body.matches('.page-21vek, .page-jecole, .page-ryki, .page-bonfesto, .page-paritetbank, .page-final-mobile');
   const mobileCase = mobileViewport &&
@@ -16,7 +18,7 @@
 
   // Start fetching and decoding lossless mobile case images before they enter the viewport.
   // The original 3x WebP files remain untouched; this only changes loading priority.
-  if (mobileCase && 'IntersectionObserver' in window) {
+  if ((mobileCase || responsive) && 'IntersectionObserver' in window) {
     const caseImages = Array.from(document.querySelectorAll('.mobile-case img[loading="lazy"]'));
     if (caseImages.length) {
       const imagePrefetchObserver = new IntersectionObserver(entries => {
@@ -154,7 +156,7 @@
   // Short gallery films. Desktop playback is unchanged. On mobile case pages,
   // only the most visible loop plays; one following loop may load metadata ahead.
   if ('IntersectionObserver' in window) {
-    if (mobileCase) {
+    function observeMobile(loopVideos) {
       let activeMobileVideo = null;
       let mobileVideoFrame = 0;
       const prepareMobileVideo = (video, preload = 'auto') => {
@@ -171,6 +173,7 @@
       };
       const syncMobileVideos = () => {
         mobileVideoFrame = 0;
+        if (responsive && !viewport.matches) return;
         if (window.__ANGELINA_MANUAL_VIDEO_ACTIVE === true) {
           loopVideos.forEach(video => video.pause());
           activeMobileVideo = null;
@@ -191,7 +194,13 @@
         }).filter(item => item.ratio >= 0.18)
           .sort((a, b) => b.ratio - a.ratio || a.centerDistance - b.centerDistance);
 
-        const nextActive = visible.length ? visible[0].video : null;
+        // On tall phones the penultimate CHUH loop can stay nearer the
+        // centre even at the end of the document. Let the last loop play then.
+        const atEnd = responsive && document.body.classList.contains('page-chuh') &&
+          window.scrollY + vh >= document.documentElement.scrollHeight - 1;
+        const last = loopVideos[loopVideos.length - 1];
+        const nextActive = atEnd && visible.some(item => item.video === last)
+          ? last : (visible.length ? visible[0].video : null);
         if (activeMobileVideo && activeMobileVideo !== nextActive) activeMobileVideo.pause();
         activeMobileVideo = nextActive;
 
@@ -247,6 +256,7 @@
       window.addEventListener('scroll', scheduleMobileVideoSync, { passive: true });
       window.addEventListener('resize', scheduleMobileVideoSync, { passive: true });
       document.addEventListener('visibilitychange', () => {
+        if (responsive && !viewport.matches) return;
         if (document.hidden) {
           loopVideos.forEach(video => video.pause());
           activeMobileVideo = null;
@@ -255,11 +265,14 @@
         }
       });
       scheduleMobileVideoSync();
-    } else {
+      return scheduleMobileVideoSync;
+    }
+    function observeDesktop(loopVideos) {
       // Original desktop behavior: all short films start near the viewport and pause offscreen.
       const videos = new IntersectionObserver(entries=>{
         for (const e of entries) {
           const video=e.target;
+          if (responsive && viewport.matches) continue;
           if (e.isIntersecting) {
             if (video.dataset.src && !video.src) {video.src=video.dataset.src; video.load();}
             const playing=video.play();if (playing?.catch) playing.catch(()=>{});
@@ -267,7 +280,32 @@
         }
       }, {rootMargin:'180px 0px 180px 0px',threshold:0});
       loopVideos.forEach(v=>videos.observe(v));
+      return videos;
     }
+    if (responsive) {
+      // Only the new RU pages opt in. CHUH has one shared gallery, the
+      // other projects use a separate set of mobile frames.
+      const all = Array.from(document.querySelectorAll('video.loop-video'));
+      const desktopLoops = all.filter(v => !v.closest('.mobile-case'));
+      const mobileLoops = document.querySelector('.mobile-case')
+        ? all.filter(v => v.closest('.mobile-case')) : desktopLoops;
+      let syncMobile, desktopObserver;
+      function watchLayout() {
+        desktopObserver?.disconnect();
+        for (const video of document.querySelectorAll('video')) {
+          if (!video.paused && !video.getClientRects().length) video.pause();
+        }
+        if (viewport.matches) {
+          if (syncMobile) syncMobile();
+          else syncMobile = observeMobile(mobileLoops);
+        } else {
+          desktopObserver = observeDesktop(desktopLoops);
+        }
+      }
+      viewport.addEventListener('change', watchLayout);
+      watchLayout();
+    } else if (mobileCase) observeMobile(loopVideos);
+    else observeDesktop(loopVideos);
   } else {
     if (mobileCase) {
       let activeMobileVideo = null;

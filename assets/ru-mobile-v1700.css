@@ -1,0 +1,101 @@
+/* ANGELINA — RU Mobile 1.7.0. Shared mobile components keep their own fonts. */
+@media (max-width:760px) {
+  @font-face {
+    font-family:'Angelina RU Noto Sans';
+    font-style:normal;
+    font-weight:100 900;
+    font-display:swap;
+    src:url('ru-fonts/noto-sans-variable.ttf') format('truetype');
+  }
+  html[lang=ru] {
+    --ru-mobile-font:'Angelina RU Noto Sans','Noto Sans',Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+  .page-home .mobile-menu-nav a,
+  .page-home .about-description,
+  .page-home .section-kicker,
+  .page-home .footer-inner h3,
+  .page-home .site-footer .back-top {
+    font-family:var(--ru-mobile-font);
+    text-rendering:geometricPrecision;
+  }
+  /* Two lines inside the 128px Figma headline area, then 50px to skills. */
+  .page-home .hero { height:518px; }
+  .page-home .hero-title {
+    top:106px;
+    height:128px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    font:700 min(53px, calc((100vw - 32px) * .149))/1.1 var(--ru-mobile-font);
+    letter-spacing:-.034em;
+    text-rendering:geometricPrecision;
+  }
+  .page-home .skill-lines { top:284px; }
+  .page-home .featured-copy p { text-rendering:geometricPrecision; }
+  .page-home .about-inner { padding:50px 16px 47px; }
+  .page-home .about-years { margin-bottom:12px; }
+  .page-home .contact-title {
+    /* Keep all three words inside the masks, including at 320px and on rotation. */
+    font:700 min(68px, calc((100vw - 32px) * .195))/1.1 var(--ru-mobile-font);
+    text-rendering:geometricPrecision;
+  }
+  .page-home .contact-title .motion-word-mask { line-height:inherit; }
+  .page-home .contact-headline { padding:50px 16px 101.6px; }
+  .page-home .site-footer .back-top {
+    height:20px;
+    line-height:20px;
+    font-family:'Angelina RU Noto Sans',var(--mobile-instrument);
+    word-spacing:-1px;
+  }
+  /* Native square period, on the headline baseline, in the same animated span. */
+  .page-home :is(.hero-title,.contact-title) .dot {
+    font-family:var(--mobile-instrument);
+    line-height:0;
+    color:var(--accent);
+  }
+  /* Russian case navigation. The shared header has one space after its arrow. */
+  html[lang=ru] body.page-case .site-header .case-home,
+  html[lang=ru] .page-case :is(.case-navigation,.mc-footer) a {
+    font:500 16px/20px 'Angelina RU Noto Sans','Instrument Sans Mobile',Arial,sans-serif;
+    letter-spacing:0;
+    text-rendering:geometricPrecision;
+    white-space:pre;
+  }
+  html[lang=ru] body.page-case .site-header .case-home { word-spacing:3px; }
+  html[lang=ru] .page-case :is(.case-navigation,.mc-footer) a { word-spacing:-1px; }
+
+  /* CHUH shares both layouts. NOVABEV has its own mobile content. */
+  html[lang="ru"] .page-chuh .case-info-row :is(h2, p),
+  html[lang="ru"] .page-novabev .nv-mobile-info-row :is(h2, p) {
+    font-family: var(--ru-mobile-font);
+    letter-spacing: 0;
+    text-rendering: geometricPrecision;
+  }
+
+  /* Paritetbank, Bonfesto, Ryki, Jecole and 21 vek retain the shared case layout. */
+  .mobile-case.mc-localized .mc-info-row :is(h2, p) {
+    font-family: var(--ru-mobile-font);
+    white-space: normal;
+    text-rendering: geometricPrecision;
+    overflow-wrap: break-word;
+  }
+  .mobile-case.mc-localized .mc-info-row p + p { margin-top: 7px; }
+  .mobile-case.mc-localized .mc-tag {
+    font-family: "Instrument Sans Mobile", sans-serif;
+    font-weight: 500;
+  }
+  .mobile-case--21vek .mc-info-row p { letter-spacing: -.00625em; }
+
+  /* TEOS Pro, Selected Campaigns & Motion, App Promo Videos */
+  html[lang="ru"] body.page-final-mobile .mobile-case .mf-copy,
+  html[lang="ru"] body.page-final-mobile .mobile-case--teos .mc-info-row h2 {
+    font-family: var(--ru-mobile-font);
+    text-rendering: geometricPrecision;
+  }
+  html[lang="ru"] body.page-final-mobile .mobile-case .mf-copy {
+    letter-spacing: -0.07px;
+  }
+}

@@ -361,12 +361,65 @@
     setLanguageOpen(true);
     focus(languageOptions.querySelector('[data-language="en"]'));
   });
+  // Follow the other language's real link. Choosing the current one just closes the list.
+  // Keep the visible section for this single navigation, without remembering a locale.
+  const scrollKey = 'angelina-mobile-switch-scroll';
   languageOptions.addEventListener('click', event => {
     const option = event.target.closest('[data-language]');
-    if (!option || option.disabled || option.getAttribute('aria-disabled') === 'true') return;
-    // EN is the only published language. No URL or selected-language change for RU.
-    if (option.dataset.language === 'en') setLanguageOpen(false, true);
+    if (!option || !mobile.matches) return;
+    if (option.hasAttribute('aria-current')) {
+      setLanguageOpen(false, true);
+      return;
+    }
+    if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || (window.scrollY < 2 && !reducedMotion.matches)) return;
+    const top = header.offsetHeight;
+    const section = [...document.querySelectorAll('main > section[id]')].reverse()
+      .find(el => el.getBoundingClientRect().top <= top + 1);
+    const rect = section?.getBoundingClientRect();
+    const position = {
+      path: option.pathname, time: Date.now(), id: section?.id,
+      offset: rect ? (top - rect.top) / rect.height : window.scrollY,
+      end: window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+    };
+    try { sessionStorage.setItem(scrollKey, JSON.stringify(position)); } catch (_) {}
   });
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(scrollKey) || 'null');
+    if (saved) sessionStorage.removeItem(scrollKey);
+    if (saved && mobile.matches && location.pathname === saved.path && !location.hash &&
+        Date.now() - saved.time < 30000) {
+      // During a switch back to EN, the reduced-motion wildcard can transition
+      // font-size for a fraction of a frame and give the fit routine a stale width.
+      const fitTitle = reducedMotion.matches && document.documentElement.lang === 'en'
+        ? document.querySelector('.contact-title') : null;
+      if (fitTitle) {
+        for (const part of [fitTitle, ...fitTitle.querySelectorAll('.motion-word-mask,.dot')])
+          part.style.setProperty('transition', 'none', 'important');
+      }
+      const restore = () => {
+        if (!mobile.matches) return;
+        const section = saved.id && document.getElementById(saved.id);
+        const rect = section && section.getBoundingClientRect();
+        const top = saved.end ? document.documentElement.scrollHeight : rect ?
+          window.scrollY + rect.top - header.offsetHeight + rect.height * saved.offset : saved.offset;
+        window.scrollTo({top, behavior:'instant'});
+      };
+      restore();
+      // Wait until local fonts and the headline fit have settled. Never override
+      // a gesture the visitor has already started on the destination page.
+      const inputs = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+      let moved = false;
+      const cancel = () => { moved = true; };
+      for (const type of inputs) window.addEventListener(type, cancel, {passive:true});
+      const finish = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+        for (const type of inputs) window.removeEventListener(type, cancel);
+        if (!moved && !location.hash) restore();
+      }));
+      if (document.fonts) document.fonts.ready.then(finish, finish);
+      else finish();
+    }
+  } catch (_) {}
   document.addEventListener('pointerdown', event => {
     if (languageOpen && !language.contains(event.target)) setLanguageOpen(false);
   });
@@ -439,7 +492,8 @@
 (() => {
   'use strict';
   const title = document.querySelector('.page-home .contact-title');
-  if (!title) return;
+  // The shorter Russian words use fluid type from ru-mobile-v1700.css.
+  if (!title || document.documentElement.lang === 'ru') return;
   const words = [...title.querySelectorAll('.motion-word')];
   if (!words.length) return;
   const mobile = window.matchMedia('(max-width: 760px)');
